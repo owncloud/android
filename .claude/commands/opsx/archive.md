@@ -149,6 +149,10 @@ Archive a completed change in the experimental workflow.
    - Spec sync status (synced / sync skipped / no delta specs)
    - Note about any warnings (incomplete artifacts/tasks)
 
+7. **Update UI elements dictionary** *(post-archive step)*
+
+   After the archive is complete, invoke the `update-ui-dictionary` skill inline.
+
 **Output On Success**
 
 ```markdown
