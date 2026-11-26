@@ -1,4 +1,4 @@
-Bugfix: Prevent privacy policy WebView from navigating away and handle non-web URL schemes
+Bugfix: Prevent privacy policy WebView from navigating to external URLs
 
 Navigation within the privacy policy WebView has been restricted to the initial URL. All link clicks are now routed to the system browser or the appropriate external app.
 

@@ -1,0 +1,6 @@
+Bugfix: Detection of server-side folder renames
+
+Folder renames made on the server have been detected during synchronization by also comparing the remote path, keeping the local file list aligned with the server.
+
+https://github.com/owncloud/android/issues/5014
+https://github.com/owncloud/android/pull/5064
