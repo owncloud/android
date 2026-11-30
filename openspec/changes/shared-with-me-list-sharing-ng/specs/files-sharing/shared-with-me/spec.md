@@ -123,6 +123,32 @@ A listed folder SHALL be browseable and a listed file SHALL be downloadable and 
 - **WHEN** a user opens the options for a listed entry
 - **THEN** the `Share` option is offered
 
+### Requirement: Creating content follows the displayed folder's permissions
+
+In the `Shares` tab the floating create button SHALL be offered on the same terms as in the personal space and in any other space: shown when the displayed folder grants a create permission and hidden when it grants none, offering upload only when that folder accepts files and folder creation only when it accepts subfolders. While the user is picking a folder as an operation target the button SHALL NOT be shown. On an account without spaces support the shared-by-link list SHALL keep showing no create button.
+
+#### Scenario: Folder shared with write access
+- **WHEN** a user opens a folder shared with them whose permissions allow adding files
+- **THEN** the create button is shown
+- **AND** uploading into that folder is offered
+
+#### Scenario: Folder shared as read only
+- **WHEN** a user opens a folder shared with them whose permissions allow neither adding files nor adding subfolders
+- **THEN** the create button is not shown
+
+#### Scenario: Folder that accepts subfolders but not files
+- **WHEN** a user opens a folder shared with them whose permissions allow adding subfolders but not files
+- **THEN** creating a folder is offered
+- **AND** uploading is not offered
+
+#### Scenario: Shares list shown while picking a folder
+- **WHEN** the list is shown while the user is picking a folder as the target of an operation
+- **THEN** the create button is not shown
+
+#### Scenario: Shared-by-link list on a legacy account
+- **WHEN** a user opens the shared-by-link list on an account without spaces support
+- **THEN** the create button is not shown
+
 ### Requirement: Empty, refresh and failure states
 
 The `No shares` empty-dataset view SHALL be shown only when the list has no resource to show. Pull to refresh SHALL both re-request the incoming shares and refresh the Shares jail. When the incoming-shares request fails because of a network or server error, the system SHALL list the Shares jail contents unfiltered and without sharing context, rather than clearing the list, showing the empty-dataset view, or blocking the tab with an error — the same degradation rule the Documents Provider applies, so the two surfaces cannot diverge on failure. The jail refresh SHALL keep its existing error reporting.

@@ -9,6 +9,7 @@ On spaces-enabled accounts the `Shares` tab is a plain WebDAV listing of the Sha
 - The `Shares` tab keeps using the existing file list (`MainFileListFragment`) rooted at the Shares jail, and that list is now filtered and enriched by the Graph payload: hidden shares are dropped, and every remaining row carries its sharer display name and synchronize state.
 - `OCFileWithSyncInfo` gains an optional sharing-context field so a file list row can carry per-row sharing data that does not exist on `OCFile`. Nothing is persisted.
 - The incoming shares are requested when the `Shares` tab is opened and on every re-entry. The tab's routing is otherwise untouched, including the `SharesFragment` placeholder it still shows while the account's Shares space is unknown to the client.
+- The `Shares` tab offers the create button (FAB) under the permissions of the folder being displayed, on the same terms as the personal space and any other space, so a folder shared with write access can be uploaded into from the tab.
 - A new sync badge (drawable + content description) appears in the file list badge row, in both the list and grid item layouts, for entries whose `@client.synchronize` is `true`.
 - `GraphShareFragment` hides its `Share with people` and `Public links` sections for an item shared with the user, leaving the header permalink as the only sharing affordance.
 - The Documents Provider's `Shares` folder excludes `@UI.Hidden` shares so it lists the same resources as the in-app list, under the same matching rule.
@@ -28,5 +29,5 @@ On spaces-enabled accounts the `Shares` tab is a plain WebDAV listing of the Sha
 - `owncloudComLibrary`: new remote operation + Moshi response models; `ShareService` gains `getSharedWithMe()`.
 - `owncloudData`: new remote data source, mapper and repository method; unit tests for both.
 - `owncloudDomain`: new model, repository contract method, use case, and one additive optional field on `OCFileWithSyncInfo`.
-- `owncloudApp`: one new flow branch in `MainFileListViewModel`, two guarded branches in `FileListAdapter`, the sync badge in `item_file_list.xml` and `grid_item.xml`, a new `shared_with_me_line` `TextView` in `item_file_list.xml` for the sharer, new drawable/strings, the tab-open trigger on `FileDisplayActivity`'s `Shares` path, `GraphShareFragment` gating, `DocumentsStorageProvider`, Koin wiring.
+- `owncloudApp`: one new flow branch in `MainFileListViewModel`, two guarded branches in `FileListAdapter`, the sync badge in `item_file_list.xml` and `grid_item.xml`, a new `shared_with_me_line` `TextView` in `item_file_list.xml` for the sharer, the FAB condition in `MainFileListFragment`, new drawable/strings, the tab-open trigger on `FileDisplayActivity`'s `Shares` path, `GraphShareFragment` gating, `DocumentsStorageProvider`, Koin wiring.
 - No new third-party dependencies; no Room schema change.

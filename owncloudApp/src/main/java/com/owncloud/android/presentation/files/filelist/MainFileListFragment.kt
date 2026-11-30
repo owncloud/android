@@ -1074,13 +1074,14 @@ class MainFileListFragment : Fragment(),
      * Check whether the fab should be shown or hidden depending on the [FileListOption] and
      * the current folder displayed permissions
      *
-     * Show FAB when [FileListOption.ALL_FILES] and not picking a folder
-     * Hide FAB When [FileListOption.SHARED_BY_LINK], [FileListOption.AV_OFFLINE] or picking a folder
+     * Show FAB when [FileListOption.ALL_FILES] or in the Shares tab, and not picking a folder
+     * Hide FAB When [FileListOption.SHARED_BY_LINK] outside the Shares space, [FileListOption.AV_OFFLINE] or picking a folder
      *
      * @param newFileListOption new file list option to enable.
      */
     private fun showOrHideFab(newFileListOption: FileListOption, currentFolder: OCFile) {
-        if (!newFileListOption.isAllFiles() || isPickingAFolder() ||
+        val isSharesTab = newFileListOption == FileListOption.SHARED_BY_LINK && currentFolder.spaceId == SPACE_ID_SHARES
+        if ((!newFileListOption.isAllFiles() && !isSharesTab) || isPickingAFolder() ||
             (!currentFolder.hasAddFilePermission && !currentFolder.hasAddSubdirectoriesPermission)) {
             toggleFabVisibility(false)
         } else {
