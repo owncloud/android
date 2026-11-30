@@ -198,10 +198,12 @@ class FileListAdapter(
             }
 
             holder.itemView.findViewById<LinearLayout>(R.id.share_icons_layout).isVisible =
-                file.sharedByLink || file.sharedWithSharee == true || file.isSharedWithMe
+                file.sharedByLink || file.sharedWithSharee == true || file.isSharedWithMe || fileWithSyncInfo.sharedWithMe != null
             holder.itemView.findViewById<ImageView>(R.id.shared_by_link_icon).isVisible = file.sharedByLink
             holder.itemView.findViewById<ImageView>(R.id.shared_via_users_icon).isVisible =
                 file.sharedWithSharee == true || file.isSharedWithMe
+            holder.itemView.findViewById<ImageView>(R.id.sync_badge_icon).isVisible =
+                fileWithSyncInfo.sharedWithMe?.isSynchronized == true
 
             setSpecificViewHolder(viewType, holder, fileWithSyncInfo, thumbnail)
 

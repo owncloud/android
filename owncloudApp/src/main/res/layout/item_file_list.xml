@@ -96,6 +96,17 @@
                 app:tint="@color/list_item_lastmod_and_filesize_text"
                 tools:visibility="visible" />
 
+            <ImageView
+                android:id="@+id/sync_badge_icon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginStart="2dp"
+                android:contentDescription="@string/content_description_sync_badge"
+                android:src="@drawable/ic_sync_badge"
+                android:visibility="gone"
+                app:tint="@color/list_item_lastmod_and_filesize_text"
+                tools:visibility="visible" />
+
         </LinearLayout>
 
         <TextView
