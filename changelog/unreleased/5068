@@ -1,0 +1,6 @@
+Bugfix: Prevent privacy policy WebView from navigating away and handle non-web URL schemes
+
+Navigation within the privacy policy WebView has been restricted to the initial URL. All link clicks are now routed to the system browser or the appropriate external app.
+
+https://github.com/owncloud/android/issues/5065
+https://github.com/owncloud/android/pull/5068
