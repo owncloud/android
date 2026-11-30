@@ -49,13 +49,13 @@ A resource whose matching entry has `@UI.Hidden` set to `true` SHALL NOT appear 
 
 ### Requirement: Each entry shows its resource details and who shared it
 
-In list mode, every listed entry SHALL show the shared resource's name, its size and the display name of the user who shared it. No role, permission or sharing-role information SHALL be rendered on a list entry. In grid mode, which the tab inherits from the shared file list, the sharer SHALL NOT be rendered: that layout has no slot for it.
+In list mode, every listed entry SHALL show the shared resource's name, its size and who shared it, rendered as `Shared by` followed by the sharer's display name. No role, permission or sharing-role information SHALL be rendered on a list entry. In grid mode, which the tab inherits from the shared file list, the sharer SHALL NOT be rendered: that layout has no slot for it.
 
 #### Scenario: Entry shows name, size and sharer
 - **WHEN** an entry for a resource shared by another user is listed in list mode
 - **THEN** the entry shows the resource name
 - **AND** the entry shows the resource size
-- **AND** the entry shows the display name of the user who shared it
+- **AND** the entry shows `Shared by` followed by the display name of the user who shared it
 
 #### Scenario: No role information on entries
 - **WHEN** an entry whose share grants a specific role is listed

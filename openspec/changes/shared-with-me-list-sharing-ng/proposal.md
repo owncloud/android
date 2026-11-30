@@ -28,5 +28,5 @@ On spaces-enabled accounts the `Shares` tab is a plain WebDAV listing of the Sha
 - `owncloudComLibrary`: new remote operation + Moshi response models; `ShareService` gains `getSharedWithMe()`.
 - `owncloudData`: new remote data source, mapper and repository method; unit tests for both.
 - `owncloudDomain`: new model, repository contract method, use case, and one additive optional field on `OCFileWithSyncInfo`.
-- `owncloudApp`: one new flow branch in `MainFileListViewModel`, two guarded branches in `FileListAdapter`, the sync badge in `item_file_list.xml` and `grid_item.xml`, new drawable/string, the tab-open trigger on `FileDisplayActivity`'s `Shares` path, `GraphShareFragment` gating, `DocumentsStorageProvider`, Koin wiring.
+- `owncloudApp`: one new flow branch in `MainFileListViewModel`, two guarded branches in `FileListAdapter`, the sync badge in `item_file_list.xml` and `grid_item.xml`, a new `shared_with_me_line` `TextView` in `item_file_list.xml` for the sharer, new drawable/strings, the tab-open trigger on `FileDisplayActivity`'s `Shares` path, `GraphShareFragment` gating, `DocumentsStorageProvider`, Koin wiring.
 - No new third-party dependencies; no Room schema change.

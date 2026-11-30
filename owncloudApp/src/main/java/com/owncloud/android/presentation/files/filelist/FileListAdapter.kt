@@ -312,6 +312,11 @@ class FileListAdapter(
                         it.spacePathLine.spaceIcon.isVisible = false
                         it.spacePathLine.spaceName.isVisible = false
                     }
+                    val sharedWithMe = fileWithSyncInfo.sharedWithMe
+                    it.sharedWithMeLine.isVisible = sharedWithMe != null
+                    sharedWithMe?.let { share ->
+                        it.sharedWithMeLine.text = context.getString(R.string.shares_list_shared_by, share.sharerDisplayName)
+                    }
                     it.threeDotMenu.setOnClickListener {
                         listener.onThreeDotButtonClick(fileWithSyncInfo = fileWithSyncInfo)
                     }
