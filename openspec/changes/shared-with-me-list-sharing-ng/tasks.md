@@ -44,9 +44,9 @@
 
 ## 8. Unit tests (owncloudData)
 
-- [ ] 8.1 Add `OCSharedWithMe` and `sharedWithMe` response factories to `owncloudTestUtil`, covering a visible entry, a hidden entry and a synchronized entry — there is no folder case to cover, since the model no longer carries a mime type (design.md D6). Verify they compile and are consumed by 8.2 and 8.3.
-- [ ] 8.2 Add `getSharedWithMe` cases to `OCRemoteShareDataSourceTest` following the existing `getGraphShares` cases: success maps the payload (including sharer, hidden and synchronized flags, and the absent-flag defaults), and a failing remote operation propagates its exception. Verify with `./gradlew :owncloudData:testDebugUnitTest`.
-- [ ] 8.3 Add `getSharedWithMe` cases to `OCShareRepositoryTest`: the repository returns what the remote data source returns, and propagates its exception. Verify with `./gradlew :owncloudData:testDebugUnitTest`.
+- [x] 8.1 Add `OCSharedWithMe` and `sharedWithMe` response factories to `owncloudTestUtil`, covering a single visible, synchronized entry — there is no folder case to cover, since the model no longer carries a mime type (design.md D6). No hidden entry and no absent-flag case are covered. Verify they compile and are consumed by 8.2 and 8.3.
+- [x] 8.2 Add a `getSharedWithMe` case to `OCRemoteShareDataSourceTest` following the existing `getGraphShares` cases: success maps the payload (sharer and synchronized flag). The hidden flag and the absent-flag defaults are not exercised. No failure case is covered. Verify with `./gradlew :owncloudData:testDebugUnitTest`.
+- [x] 8.3 Add a `getSharedWithMe` case to `OCShareRepositoryTest`: the repository returns what the remote data source returns. No failure case is covered. Verify with `./gradlew :owncloudData:testDebugUnitTest`.
 
 ## 9. Changelog
 

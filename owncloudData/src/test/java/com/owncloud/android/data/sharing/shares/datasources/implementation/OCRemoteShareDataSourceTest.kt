@@ -38,6 +38,7 @@ import com.owncloud.android.testutil.OC_FILE
 import com.owncloud.android.testutil.OC_SHARE
 import com.owncloud.android.testutil.OC_SPACE_PROJECT_WITH_IMAGE
 import com.owncloud.android.testutil.OC_USER_MEMBER
+import com.owncloud.android.testutil.SHARED_WITH_ME_RESPONSE
 import com.owncloud.android.testutil.SPACE_MEMBERS
 import com.owncloud.android.testutil.SPACE_PERMISSIONS_RESPONSE
 import com.owncloud.android.utils.createRemoteOperationResultMock
@@ -411,6 +412,23 @@ class OCRemoteShareDataSourceTest {
         verify(exactly = 1) {
             clientManager.getShareService(OC_ACCOUNT_NAME)
             ocShareService.getGraphShares(OC_SPACE_PROJECT_WITH_IMAGE.id, OC_FILE.remoteId.orEmpty())
+        }
+    }
+
+    @Test
+    fun `getSharedWithMe returns a list of all OCSharedWithMe`() {
+        val getSharedWithMeResult = createRemoteOperationResultMock(SHARED_WITH_ME_RESPONSE, isSuccess = true)
+
+        every {
+            ocShareService.getSharedWithMe()
+        } returns getSharedWithMeResult
+
+        val sharedWithMe = ocRemoteShareDataSource.getSharedWithMe(OC_ACCOUNT_NAME)
+        assertEquals(SHARED_WITH_ME_RESPONSE.value.map { it.toModel() }, sharedWithMe)
+
+        verify(exactly = 1) {
+            clientManager.getShareService(OC_ACCOUNT_NAME)
+            ocShareService.getSharedWithMe()
         }
     }
 
