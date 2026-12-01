@@ -50,7 +50,7 @@
 
 ## 9. Changelog
 
-- [ ] 9.1 Add `changelog/unreleased/XXXX` (placeholder until the PR number is known) with type `Enhancement`, a title under 80 chars, a description in present perfect passive tense, the issue link `https://github.com/owncloud/android/issues/5020` and the PR link. Verify the file matches the format of the existing entries in `changelog/unreleased/`.
+- [x] 9.1 Add `changelog/unreleased/5060` with type `Enhancement`, a title under 80 chars, a description in present perfect passive tense, the issue link `https://github.com/owncloud/android/issues/5020` and the PR link `https://github.com/owncloud/android/pull/5060`. Verify the file matches the format of the existing entries in `changelog/unreleased/`.
 
 ## 10. Verification
 
