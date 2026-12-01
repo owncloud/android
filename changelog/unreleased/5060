@@ -1,0 +1,7 @@
+Enhancement: Shared with me list driven by the Graph sharedWithMe endpoint
+
+The `Shares` tab has been moved onto the Graph `sharedWithMe` endpoint. Hidden shares have been excluded from the list,
+and the sharer and the synchronized state reported by the server have been added to each entry.
+
+https://github.com/owncloud/android/issues/5020
+https://github.com/owncloud/android/pull/5060
