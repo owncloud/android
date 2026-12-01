@@ -176,10 +176,7 @@ class OCRemoteShareDataSource(
         fun SharedWithMeItemResponse.toModel(): OCSharedWithMe =
             OCSharedWithMe(
                 id = id,
-                remoteItemId = remoteItem.id,
                 name = name,
-                size = size,
-                mimeType = file?.mimeType,
                 sharerDisplayName = createdBy?.user?.displayName ?: "",
                 isHidden = isHidden ?: false,
                 isSynchronized = isSynchronized ?: false

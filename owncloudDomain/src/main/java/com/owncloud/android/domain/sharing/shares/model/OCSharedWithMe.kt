@@ -22,10 +22,7 @@ package com.owncloud.android.domain.sharing.shares.model
 
 data class OCSharedWithMe(
     val id: String,
-    val remoteItemId: String,
     val name: String,
-    val size: Long,
-    val mimeType: String?,
     val sharerDisplayName: String,
     val isHidden: Boolean,
     val isSynchronized: Boolean
