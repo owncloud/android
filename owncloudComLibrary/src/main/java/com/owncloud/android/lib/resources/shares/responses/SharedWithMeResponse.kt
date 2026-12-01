@@ -23,7 +23,6 @@
 
 package com.owncloud.android.lib.resources.shares.responses
 
-import com.owncloud.android.lib.resources.spaces.responses.FileResponse
 import com.owncloud.android.lib.resources.spaces.responses.UserResponse
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,10 +35,7 @@ data class SharedWithMeResponse(
 @JsonClass(generateAdapter = true)
 data class SharedWithMeItemResponse(
     val id: String,
-    val remoteItem: RemoteItemResponse,
     val name: String,
-    val size: Long,
-    val file: FileResponse?,
     val createdBy: CreatedByResponse?,
     @Json(name = "@UI.Hidden")
     val isHidden: Boolean?,
@@ -50,9 +46,4 @@ data class SharedWithMeItemResponse(
 @JsonClass(generateAdapter = true)
 data class CreatedByResponse(
     val user: UserResponse?
-)
-
-@JsonClass(generateAdapter = true)
-data class RemoteItemResponse(
-    val id: String
 )
