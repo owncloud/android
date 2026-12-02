@@ -34,6 +34,7 @@ import com.owncloud.android.testutil.OC_FILE
 import com.owncloud.android.testutil.OC_PRIVATE_SHARE
 import com.owncloud.android.testutil.OC_PUBLIC_SHARE
 import com.owncloud.android.testutil.OC_SHARE
+import com.owncloud.android.testutil.OC_SHARED_WITH_ME
 import com.owncloud.android.testutil.OC_SHAREE
 import com.owncloud.android.testutil.OC_SPACE_PROJECT_WITH_IMAGE
 import com.owncloud.android.testutil.OC_USER_MEMBER
@@ -57,6 +58,7 @@ class OCShareRepositoryTest {
     private val ocShareRepository = OCShareRepository(localShareDataSource, remoteShareDataSource)
 
     private val listOfShares = listOf(OC_PRIVATE_SHARE, OC_PUBLIC_SHARE)
+    private val listOfSharedWithMe = listOf(OC_SHARED_WITH_ME)
     private val filePath = OC_SHARE.path
     private val password = "password"
     private val permissions = OC_SHARE.permissions
@@ -255,6 +257,20 @@ class OCShareRepositoryTest {
 
         verify(exactly = 1) {
             remoteShareDataSource.getGraphShares(OC_ACCOUNT_NAME, OC_SPACE_PROJECT_WITH_IMAGE.id, OC_FILE.remoteId.orEmpty())
+        }
+    }
+
+    @Test
+    fun `getSharedWithMe returns a list of OCSharedWithMe`() {
+        every {
+            remoteShareDataSource.getSharedWithMe(OC_ACCOUNT_NAME)
+        } returns listOfSharedWithMe
+
+        val sharedWithMeResult = ocShareRepository.getSharedWithMe(OC_ACCOUNT_NAME)
+        assertEquals(listOfSharedWithMe, sharedWithMeResult)
+
+        verify(exactly = 1) {
+            remoteShareDataSource.getSharedWithMe(OC_ACCOUNT_NAME)
         }
     }
 
