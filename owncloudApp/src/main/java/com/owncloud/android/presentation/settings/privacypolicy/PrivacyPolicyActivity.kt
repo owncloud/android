@@ -25,6 +25,8 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.LinearLayout
@@ -35,6 +37,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.isVisible
 import com.owncloud.android.R
 import com.owncloud.android.extensions.adaptInfiniteEdges
+import com.owncloud.android.extensions.goToUrl
 import com.owncloud.android.extensions.showMessageInSnackbar
 import com.owncloud.android.utils.PreferenceUtils
 
@@ -85,8 +88,14 @@ class PrivacyPolicyActivity : AppCompatActivity() {
             }
 
             webViewClient = object : WebViewClient() {
-                override fun onReceivedError(view: WebView, errorCode: Int, description: String, failingUrl: String) {
-                    showMessageInSnackbar(message = getString(R.string.privacy_policy_error) + description)
+                override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                    val url = request?.url ?: return false
+                    goToUrl(url.toString())
+                    return true
+                }
+
+                override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+                    showMessageInSnackbar(message = getString(R.string.privacy_policy_error) + error.description)
                 }
             }
 
