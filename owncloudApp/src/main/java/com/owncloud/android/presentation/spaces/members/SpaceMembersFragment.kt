@@ -20,7 +20,6 @@
 
 package com.owncloud.android.presentation.spaces.members
 
-import android.app.AlertDialog
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -36,10 +35,10 @@ import com.owncloud.android.domain.roles.model.OCRole
 import com.owncloud.android.domain.roles.model.OCRoleType
 import com.owncloud.android.domain.spaces.model.OCSpace
 import com.owncloud.android.domain.sharing.shares.model.MemberPermission
-import com.owncloud.android.extensions.avoidScreenshotsIfNeeded
 import com.owncloud.android.extensions.collectLatestLifecycleFlow
 import com.owncloud.android.extensions.showErrorInSnackbar
 import com.owncloud.android.extensions.showMessageInSnackbar
+import com.owncloud.android.extensions.showRemovalConfirmationDialog
 import com.owncloud.android.presentation.common.UIResult
 import com.owncloud.android.presentation.links.PublicLinksAdapter
 import com.owncloud.android.presentation.links.PublicLinksViewModel
@@ -173,14 +172,11 @@ class SpaceMembersFragment : Fragment(), SpaceMembersAdapter.SpaceMembersAdapter
     }
 
     override fun onRemoveMember(spaceMember: MemberPermission) {
-        AlertDialog.Builder(requireContext())
-            .setIcon(R.drawable.ic_warning)
-            .setTitle(getString(R.string.members_remove_dialog_header))
-            .setMessage(getString(R.string.members_remove_dialog_message, spaceMember.displayName))
-            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> spaceMembersViewModel.removeMember(spaceMember.id) }
-            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
-            .show()
-            .avoidScreenshotsIfNeeded()
+        showRemovalConfirmationDialog(
+            title = getString(R.string.members_remove_dialog_header),
+            message = getString(R.string.members_remove_dialog_message, spaceMember.displayName),
+            onConfirm = { spaceMembersViewModel.removeMember(spaceMember.id) }
+        )
     }
 
     override fun onEditMember(spaceMember: MemberPermission) {
@@ -200,14 +196,11 @@ class SpaceMembersFragment : Fragment(), SpaceMembersAdapter.SpaceMembersAdapter
     }
 
     override fun onRemovePublicLink(publicLinkId: String, publicLinkDisplayName: String) {
-        AlertDialog.Builder(requireContext())
-            .setIcon(R.drawable.ic_warning)
-            .setTitle(getString(R.string.public_link_remove_dialog_title))
-            .setMessage(getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName))
-            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> publicLinksViewModel.removePublicLink(publicLinkId) }
-            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
-            .show()
-            .avoidScreenshotsIfNeeded()
+        showRemovalConfirmationDialog(
+            title = getString(R.string.public_link_remove_dialog_title),
+            message = getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName),
+            onConfirm = { publicLinksViewModel.removePublicLink(publicLinkId) }
+        )
     }
 
     override fun onEditPublicLink(publicLink: OCLink) {
