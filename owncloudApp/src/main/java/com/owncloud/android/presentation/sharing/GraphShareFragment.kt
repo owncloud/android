@@ -104,11 +104,6 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
             adapter = graphLinksAdapter
         }
 
-        binding.swipeRefreshMembers.setOnRefreshListener {
-            graphShareViewModel.getSpacePermissions()
-            graphShareViewModel.getGraphShares()
-        }
-
         val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
         val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
 
@@ -116,6 +111,12 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
         val isSharedWithMe = file?.spaceId == SPACE_ID_SHARES || file?.isSharedWithMe == true
         binding.membersSection.isVisible = !isSharedWithMe
         binding.publicLinksSection.isVisible = !isSharedWithMe
+        binding.swipeRefreshMembers.isEnabled = !isSharedWithMe
+
+        binding.swipeRefreshMembers.setOnRefreshListener {
+            graphShareViewModel.getSpacePermissions()
+            graphShareViewModel.getGraphShares()
+        }
 
         binding.publicLinksWarning.text = getString(
             if (file?.isFolder == true) {
