@@ -1565,7 +1565,7 @@ class FileDisplayActivity : FileActivity(),
                     }
 
                     else -> {
-                        showSnackMessage(getString(R.string.sync_fail_ticker))
+                        showErrorInSnackbar(R.string.sync_fail_ticker, uiResult.error)
                     }
                 }
             }
