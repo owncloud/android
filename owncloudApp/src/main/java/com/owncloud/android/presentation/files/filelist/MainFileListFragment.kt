@@ -554,8 +554,11 @@ class MainFileListFragment : Fragment(),
             onBackPressedCallback.isEnabled = currentFolderDisplayed.parentId != ROOT_PARENT_ID
             fileActions?.onCurrentFolderUpdated(currentFolderDisplayed, mainFileListViewModel.getSpace())
             val fileListOption = mainFileListViewModel.fileListOption.value
+            val isSharesJailRoot = fileListOption == FileListOption.SHARED_BY_LINK && currentFolderDisplayed.remotePath == ROOT_PATH &&
+                    currentFolderDisplayed.spaceId == SPACE_ID_SHARES
             val refreshFolderNeeded = fileListOption.isAllFiles() ||
-                    (!fileListOption.isAllFiles() && currentFolderDisplayed.remotePath != ROOT_PATH && !fileListOption.isAvailableOffline())
+                    (!fileListOption.isAllFiles() && currentFolderDisplayed.remotePath != ROOT_PATH && !fileListOption.isAvailableOffline()) ||
+                    isSharesJailRoot
             if (refreshFolderNeeded) {
                 fileOperationsViewModel.performOperation(
                     FileOperation.RefreshFolderOperation(
