@@ -96,6 +96,22 @@ fun Fragment.showAlertDialog(
         .avoidScreenshotsIfNeeded()
 }
 
+fun Fragment.showRemovalConfirmationDialog(
+    title: String,
+    message: String,
+    onConfirm: () -> Unit,
+) {
+    val requiredContext = context ?: return
+    AlertDialog.Builder(requiredContext)
+        .setIcon(R.drawable.ic_warning)
+        .setTitle(title)
+        .setMessage(message)
+        .setPositiveButton(getString(R.string.common_yes)) { _, _ -> onConfirm() }
+        .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
+        .show()
+        .avoidScreenshotsIfNeeded()
+}
+
 fun Fragment.hideSoftKeyboard() {
     val focusedView = requireActivity().currentFocus
     focusedView?.let {
