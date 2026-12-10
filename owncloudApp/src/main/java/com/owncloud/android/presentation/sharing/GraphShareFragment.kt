@@ -171,6 +171,31 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
         }
     }
 
+    override fun onCopyOrSendPublicLink(publicLinkUrl: String) {
+        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
+        listener?.copyOrSendPublicLink(publicLinkUrl, file?.fileName.orEmpty())
+    }
+
+    override fun onRemovePublicLink(publicLinkId: String, publicLinkDisplayName: String) {
+        AlertDialog.Builder(requireContext())
+            .setIcon(R.drawable.ic_warning)
+            .setTitle(getString(R.string.public_link_remove_dialog_title))
+            .setMessage(getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName))
+            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> publicLinksViewModel.removePublicLink(publicLinkId) }
+            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
+            .show()
+            .avoidScreenshotsIfNeeded()
+    }
+
+    override fun onEditPublicLink(publicLink: OCLink) {
+        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
+        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
+        if (file != null && accountName != null) {
+            publicLinksViewModel.resetViewModel()
+            listener?.addPublicLink(file = file, accountName = accountName, editMode = true, selectedPublicLink = publicLink)
+        }
+    }
+
     private fun subscribeToViewModels() {
         observeShares()
         observeSpacePermissions()
@@ -368,31 +393,6 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
             canRemoveLinks = canRemoveSharesAndLinks,
             canEditLinks = canEditSharesAndLinks
         )
-    }
-
-    override fun onCopyOrSendPublicLink(publicLinkUrl: String) {
-        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
-        listener?.copyOrSendPublicLink(publicLinkUrl, file?.fileName.orEmpty())
-    }
-
-    override fun onRemovePublicLink(publicLinkId: String, publicLinkDisplayName: String) {
-        AlertDialog.Builder(requireContext())
-            .setIcon(R.drawable.ic_warning)
-            .setTitle(getString(R.string.public_link_remove_dialog_title))
-            .setMessage(getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName))
-            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> publicLinksViewModel.removePublicLink(publicLinkId) }
-            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
-            .show()
-            .avoidScreenshotsIfNeeded()
-    }
-
-    override fun onEditPublicLink(publicLink: OCLink) {
-        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
-        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
-        if (file != null && accountName != null) {
-            publicLinksViewModel.resetViewModel()
-            listener?.addPublicLink(file = file, accountName = accountName, editMode = true, selectedPublicLink = publicLink)
-        }
     }
 
     interface GraphShareFragmentListener {
