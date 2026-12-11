@@ -20,7 +20,6 @@
 
 package com.owncloud.android.presentation.sharing
 
-import android.app.AlertDialog
 import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -35,10 +34,10 @@ import com.owncloud.android.domain.files.model.OCFile
 import com.owncloud.android.domain.links.model.OCLink
 import com.owncloud.android.domain.roles.model.OCRole
 import com.owncloud.android.domain.sharing.shares.model.MemberPermission
-import com.owncloud.android.extensions.avoidScreenshotsIfNeeded
 import com.owncloud.android.extensions.collectLatestLifecycleFlow
 import com.owncloud.android.extensions.showErrorInSnackbar
 import com.owncloud.android.extensions.showMessageInSnackbar
+import com.owncloud.android.extensions.showRemovalConfirmationDialog
 import com.owncloud.android.presentation.common.UIResult
 import com.owncloud.android.presentation.links.PublicLinksAdapter
 import com.owncloud.android.presentation.links.PublicLinksViewModel
@@ -152,14 +151,11 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
     }
 
     override fun onRemoveShare(share: MemberPermission) {
-        AlertDialog.Builder(requireContext())
-            .setIcon(R.drawable.ic_warning)
-            .setTitle(getString(R.string.share_remove))
-            .setMessage(getString(R.string.confirmation_remove_share_message, share.displayName))
-            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> graphShareViewModel.removeGraphShare(share.id) }
-            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
-            .show()
-            .avoidScreenshotsIfNeeded()
+        showRemovalConfirmationDialog(
+            title = getString(R.string.share_remove),
+            message = getString(R.string.confirmation_remove_share_message, share.displayName),
+            onConfirm = { graphShareViewModel.removeGraphShare(share.id) }
+        )
     }
 
     override fun onEditShare(share: MemberPermission) {
@@ -168,6 +164,28 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
         if (file != null && accountName != null) {
             graphShareViewModel.resetViewModel()
             listener?.addGraphShare(file = file, accountName = accountName, roles = roles, editMode = true, selectedShare = share)
+        }
+    }
+
+    override fun onCopyOrSendPublicLink(publicLinkUrl: String) {
+        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
+        listener?.copyOrSendPublicLink(publicLinkUrl, file?.fileName.orEmpty())
+    }
+
+    override fun onRemovePublicLink(publicLinkId: String, publicLinkDisplayName: String) {
+        showRemovalConfirmationDialog(
+            title = getString(R.string.public_link_remove_dialog_title),
+            message = getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName),
+            onConfirm = { publicLinksViewModel.removePublicLink(publicLinkId) }
+        )
+    }
+
+    override fun onEditPublicLink(publicLink: OCLink) {
+        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
+        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
+        if (file != null && accountName != null) {
+            publicLinksViewModel.resetViewModel()
+            listener?.addPublicLink(file = file, accountName = accountName, editMode = true, selectedPublicLink = publicLink)
         }
     }
 
@@ -368,31 +386,6 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
             canRemoveLinks = canRemoveSharesAndLinks,
             canEditLinks = canEditSharesAndLinks
         )
-    }
-
-    override fun onCopyOrSendPublicLink(publicLinkUrl: String) {
-        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
-        listener?.copyOrSendPublicLink(publicLinkUrl, file?.fileName.orEmpty())
-    }
-
-    override fun onRemovePublicLink(publicLinkId: String, publicLinkDisplayName: String) {
-        AlertDialog.Builder(requireContext())
-            .setIcon(R.drawable.ic_warning)
-            .setTitle(getString(R.string.public_link_remove_dialog_title))
-            .setMessage(getString(R.string.public_link_remove_dialog_message, publicLinkDisplayName))
-            .setPositiveButton(getString(R.string.common_yes)) { _, _ -> publicLinksViewModel.removePublicLink(publicLinkId) }
-            .setNegativeButton(getString(R.string.common_no)) { dialog, _ -> dialog.dismiss() }
-            .show()
-            .avoidScreenshotsIfNeeded()
-    }
-
-    override fun onEditPublicLink(publicLink: OCLink) {
-        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
-        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
-        if (file != null && accountName != null) {
-            publicLinksViewModel.resetViewModel()
-            listener?.addPublicLink(file = file, accountName = accountName, editMode = true, selectedPublicLink = publicLink)
-        }
     }
 
     interface GraphShareFragmentListener {

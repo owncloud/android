@@ -1,0 +1,6 @@
+Change: Reorder functions and extract shared removal dialog in share screens
+
+Override and private functions have been reordered so overrides come first, followed by private functions. The duplicated removal confirmation dialog in GraphShareFragment and SpaceMembersFragment has been extracted into a shared helper.
+
+https://github.com/owncloud/android/issues/5053
+https://github.com/owncloud/android/pull/5070
