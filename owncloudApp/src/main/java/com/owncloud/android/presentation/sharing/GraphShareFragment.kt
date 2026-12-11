@@ -34,6 +34,7 @@ import com.owncloud.android.domain.files.model.OCFile
 import com.owncloud.android.domain.links.model.OCLink
 import com.owncloud.android.domain.roles.model.OCRole
 import com.owncloud.android.domain.sharing.shares.model.MemberPermission
+import com.owncloud.android.domain.spaces.model.OCSpace.Companion.SPACE_ID_SHARES
 import com.owncloud.android.extensions.collectLatestLifecycleFlow
 import com.owncloud.android.extensions.showErrorInSnackbar
 import com.owncloud.android.extensions.showMessageInSnackbar
@@ -103,13 +104,20 @@ class GraphShareFragment : Fragment(), GraphSharesAdapter.GraphSharesAdapterList
             adapter = graphLinksAdapter
         }
 
+        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
+        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
+
+        // Neither sharing section applies to a resource somebody else shared with the user, where only the permalink is left
+        val isSharedWithMe = file?.spaceId == SPACE_ID_SHARES || file?.isSharedWithMe == true
+        binding.membersSection.isVisible = !isSharedWithMe
+        binding.publicLinksSection.isVisible = !isSharedWithMe
+        binding.swipeRefreshMembers.isEnabled = !isSharedWithMe
+
         binding.swipeRefreshMembers.setOnRefreshListener {
             graphShareViewModel.getSpacePermissions()
             graphShareViewModel.getGraphShares()
         }
 
-        val file = requireArguments().getParcelable<OCFile>(ARG_FILE)
-        val accountName = requireArguments().getString(ARG_ACCOUNT_NAME)
         binding.publicLinksWarning.text = getString(
             if (file?.isFolder == true) {
                 R.string.share_warning_about_forwarding_folder_public_links

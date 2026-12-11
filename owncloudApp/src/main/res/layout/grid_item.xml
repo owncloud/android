@@ -16,6 +16,7 @@
   
 -->
 <com.owncloud.android.ui.SquareLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ListItemLayout"
     android:layout_width="match_parent"
@@ -65,6 +66,17 @@
                 android:layout_height="15dp"
                 android:src="@drawable/ic_shared_by_link"
                 android:visibility="gone"
+                tools:visibility="visible" />
+
+            <ImageView
+                android:id="@+id/sync_badge_icon"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginStart="2dp"
+                android:contentDescription="@string/content_description_sync_badge"
+                android:src="@drawable/ic_sync_badge"
+                android:visibility="gone"
+                app:tint="@color/list_item_lastmod_and_filesize_text"
                 tools:visibility="visible" />
 
         </LinearLayout>

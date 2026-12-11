@@ -10,7 +10,7 @@
  * @author Jorge Aguado Recio
  *
  * Copyright (C) 2015  Bartosz Przybylski
- * Copyright (C) 2025 ownCloud GmbH.
+ * Copyright (C) 2026 ownCloud GmbH.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2,
@@ -55,6 +55,8 @@ import com.owncloud.android.domain.files.usecases.GetFolderContentUseCase
 import com.owncloud.android.domain.files.usecases.MoveFileUseCase
 import com.owncloud.android.domain.files.usecases.RemoveFileUseCase
 import com.owncloud.android.domain.files.usecases.RenameFileUseCase
+import com.owncloud.android.domain.sharing.shares.model.OCSharedWithMe
+import com.owncloud.android.domain.sharing.shares.usecases.GetSharedWithMeAsyncUseCase
 import com.owncloud.android.domain.spaces.model.OCSpace.Companion.SPACE_ID_SHARES
 import com.owncloud.android.domain.spaces.usecases.GetPersonalAndProjectSpacesForAccountUseCase
 import com.owncloud.android.domain.spaces.usecases.GetSpaceByIdForAccountUseCase
@@ -79,6 +81,7 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.Vector
+import java.util.concurrent.ConcurrentHashMap
 
 class DocumentsStorageProvider : DocumentsProvider() {
     /**
@@ -88,8 +91,9 @@ class DocumentsStorageProvider : DocumentsProvider() {
      */
     private var requestedFolderIdForSync: Long = -1
     private var syncRequired = true
-
     private var spacesSyncRequired = true
+
+    private val sharedWithMeEntries = ConcurrentHashMap<String, List<OCSharedWithMe>>()
 
     private lateinit var fileToUpload: OCFile
 
@@ -259,7 +263,15 @@ class DocumentsStorageProvider : DocumentsProvider() {
             resultCursor = FileCursor(projection)
 
             // Create result cursor before syncing folder again, in order to enable faster loading
-            getFolderContent(folderId.toInt()).forEach { file -> resultCursor.addFile(file) }
+            val requestedFolder = getFileByIdOrException(folderId.toInt())
+            val folderContent = getFolderContent(folderId.toInt())
+            val isSharesRoot = requestedFolder.spaceId == SPACE_ID_SHARES && requestedFolder.remotePath == ROOT_PATH
+            val childrenToList = if (isSharesRoot) {
+                keepVisibleShares(folderContent, requestedFolder.owner)
+            } else {
+                folderContent
+            }
+            childrenToList.forEach { file -> resultCursor.addFile(file) }
 
             /**
              * This will start syncing the current folder. User will only see this after updating his view with a
@@ -268,6 +280,9 @@ class DocumentsStorageProvider : DocumentsProvider() {
             if (requestedFolderIdForSync != folderId && syncRequired) {
                 // register for sync
                 syncDirectoryWithServer(parentDocumentId)
+                if (isSharesRoot) {
+                    refreshSharedWithMeEntries(parentDocumentId, requestedFolder.owner)
+                }
                 requestedFolderIdForSync = folderId
                 resultCursor.setMoreToSync(true)
             } else {
@@ -559,6 +574,24 @@ class DocumentsStorageProvider : DocumentsProvider() {
         }
     }
 
+    private fun refreshSharedWithMeEntries(parentDocumentId: String, accountName: String) {
+        Timber.d("Trying to sync shared with me entries from account $accountName with server")
+
+        val getSharedWithMeAsyncUseCase: GetSharedWithMeAsyncUseCase by inject()
+        val getSharedWithMeAsyncUseCaseParams = GetSharedWithMeAsyncUseCase.Params(accountName = accountName)
+
+        CoroutineScope(Dispatchers.IO).launch {
+            val useCaseResult = getSharedWithMeAsyncUseCase(getSharedWithMeAsyncUseCaseParams)
+            Timber.d("Shared with me entries from account $accountName were synced with server with result: $useCaseResult")
+
+            useCaseResult.getDataOrNull()?.let { entries ->
+                if (sharedWithMeEntries.put(accountName, entries) != entries) {
+                    notifyChangeInFolder(parentDocumentId)
+                }
+            }
+        }
+    }
+
     private fun waitOrGetCancelled(cancellationSignal: CancellationSignal?): Boolean {
         try {
             Thread.sleep(1000)
@@ -609,6 +642,23 @@ class DocumentsStorageProvider : DocumentsProvider() {
         val getFolderContentUseCase: GetFolderContentUseCase by inject()
         val result = getFolderContentUseCase(GetFolderContentUseCase.Params(id.toLong()))
         return result.getDataOrNull() ?: throw FileNotFoundException("Folder $id not found")
+    }
+
+    /**
+     * Keeps the files that are still shared with the account, according to the last entries cached by
+     * [refreshSharedWithMeEntries]. The whole content is kept while there is nothing cached yet, so that the
+     * folder is never shown empty before the first refresh completes.
+     */
+    private fun keepVisibleShares(
+        folderContent: List<OCFile>,
+        accountName: String,
+    ): List<OCFile> {
+        val entries = sharedWithMeEntries[accountName] ?: return folderContent
+
+        return folderContent.filter { file ->
+            val entry = entries.firstOrNull { it.id == file.remoteId } ?: entries.firstOrNull { it.name == file.fileName }
+            entry != null
+        }
     }
 
     companion object {
