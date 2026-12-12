@@ -727,7 +727,6 @@
     <string name="content_description_remove_password_button">ລຶບລະຫັດຜ່ານ</string>
     <string name="content_description_generate_password_button">ສ້າງລະຫັດຜ່ານ</string>
     <string name="content_description_copy_password_button">ສຳເນົາລະຫັດຜ່ານ</string>
-
     <string name="create_shortcut_dialog_title">ສ້າງທາງລັດ</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">URL ບໍ່ສາມາດມີຍະຫວ່າງໄດ້</string>

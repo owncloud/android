@@ -740,7 +740,6 @@
     <string name="content_description_remove_password_button">パスワードを削除</string>
     <string name="content_description_generate_password_button">パスワード生成</string>
     <string name="content_description_copy_password_button">パスワードをコピー</string>
-
     <string name="create_shortcut_dialog_title">ショートカットを作成</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">URLにはスペースが含まれています</string>
