@@ -741,7 +741,6 @@
     <string name="content_description_remove_password_button">Ta bort lösenord</string>
     <string name="content_description_generate_password_button">Generera lösenord</string>
     <string name="content_description_copy_password_button">Kopiera lösenord</string>
-
     <string name="create_shortcut_dialog_title">Skapa en genväg</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">URL:en får inte innehålla blanksteg</string>
@@ -822,6 +821,8 @@
     <string name="public_link_default_display_name">Namnlös länk</string>
     <string name="public_link_add_correctly">Offentlig länk har skapats</string>
     <string name="public_link_add_failed">Offentlig länk kunde inte skapas</string>
+    <string name="public_link_remove_dialog_title">Ta bort offentlig länk</string>
+    <string name="public_link_remove_dialog_message">Vill du ta bort den offentliga länken %1$s\? Det går inte att skapa samma länk igen.</string>
     <string name="public_link_remove_correctly">Offentlig länk har tagits bort</string>
     <string name="public_link_remove_failed">Offentlig länk kunde inte tas bort</string>
     <string name="public_link_edit_title">Redigera offentlig länk</string>

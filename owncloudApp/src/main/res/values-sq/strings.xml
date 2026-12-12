@@ -738,7 +738,6 @@
     <string name="content_description_remove_password_button">Hiqe fjalëkalimin</string>
     <string name="content_description_generate_password_button">Prodho fjalëkalim</string>
     <string name="content_description_copy_password_button">Kopjoje fjalëkalimin</string>
-
     <string name="create_shortcut_dialog_title">Krijoni një shkurtore</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">URL-ja s’mund të përmbajë hapësira të zbrazëta</string>

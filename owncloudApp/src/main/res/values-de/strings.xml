@@ -718,7 +718,6 @@
     <string name="content_description_remove_password_button">Passwort entfernen</string>
     <string name="content_description_generate_password_button">Passwort generieren</string>
     <string name="content_description_copy_password_button">Passwort kopieren</string>
-
     <string name="create_shortcut_dialog_title">Verknüpfung erstellen</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">Die URL kann keine Leerzeichen enthalten</string>
