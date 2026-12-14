@@ -92,7 +92,7 @@ class BiometricActivity : AppCompatActivity() {
                         authError(biometricHasFailed = true)
                     } else {
                         if (biometricViewModel.shouldAskForNewPassCode()) {
-                            biometricViewModel.removePassCode()
+                            biometricViewModel.setMigrationRequired()
                             val intent = Intent(baseContext, PassCodeActivity::class.java)
                             intent.action = PassCodeActivity.ACTION_CREATE
                             intent.putExtra(PassCodeActivity.EXTRAS_MIGRATION, true)
@@ -124,6 +124,9 @@ class BiometricActivity : AppCompatActivity() {
             PassCodeManager.onBiometricCancelled(this, biometricHasFailed)
         } else if (PatternManager.isPatternEnabled()) {
             PatternManager.onBiometricCancelled(this, biometricHasFailed)
+        } else {
+            finishAffinity()
+            return
         }
 
         finish()

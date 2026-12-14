@@ -93,9 +93,8 @@ class BiometricViewModel(
         return (passCode != null && passCode.length < passCodeDigits)
     }
 
-    fun removePassCode() {
-        preferencesProvider.removePreference(PassCodeActivity.PREFERENCE_PASSCODE)
-        preferencesProvider.putBoolean(PassCodeActivity.PREFERENCE_SET_PASSCODE, false)
+    fun setMigrationRequired() {
+        preferencesProvider.putBoolean(PassCodeActivity.PREFERENCE_MIGRATION_REQUIRED, true)
     }
 
     /**
