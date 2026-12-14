@@ -1,0 +1,5 @@
+Security: Improved passcode during digit-count migration
+
+Passcode lock has been improved to be correctly maintained when a digit-count migration is required.
+
+https://github.com/owncloud/android/pull/5069
