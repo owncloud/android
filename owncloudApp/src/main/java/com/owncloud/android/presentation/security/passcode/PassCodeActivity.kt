@@ -79,7 +79,10 @@ class PassCodeActivity : ToolbarActivity(), NumberKeyboardListener, EnableBiomet
 
     private val onBackPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-            if ((ACTION_CREATE == intent.action && intent.extras?.getBoolean(EXTRAS_LOCK_ENFORCED) != true) || ACTION_REMOVE == intent.action) {
+            if ((ACTION_CREATE == intent.action
+                        && intent.extras?.getBoolean(EXTRAS_LOCK_ENFORCED) != true
+                        && intent.extras?.getBoolean(EXTRAS_MIGRATION) != true)
+                || ACTION_REMOVE == intent.action) {
                 PassCodeManager.onActivityStopped(this@PassCodeActivity)
                 finish()
             }
@@ -122,7 +125,7 @@ class PassCodeActivity : ToolbarActivity(), NumberKeyboardListener, EnableBiomet
             showMessageInSnackbar(message = getString(R.string.biometric_not_available))
         }
 
-        numberOfPasscodeDigits = passCodeViewModel.getPassCode()?.length ?: passCodeViewModel.getNumberOfPassCodeDigits()
+        numberOfPasscodeDigits = passCodeViewModel.getEffectiveNumberOfPassCodeDigits()
         passCodeEditTexts = arrayOfNulls(numberOfPasscodeDigits)
 
         // Allow or disallow touches with other visible windows
@@ -205,7 +208,7 @@ class PassCodeActivity : ToolbarActivity(), NumberKeyboardListener, EnableBiomet
 
     private fun inflatePasscodeTxtLine() {
         val layoutCode = findViewById<LinearLayout>(R.id.passcode_value)
-        val numberOfPasscodeDigits = (passCodeViewModel.getPassCode()?.length ?: passCodeViewModel.getNumberOfPassCodeDigits())
+        val numberOfPasscodeDigits = passCodeViewModel.getEffectiveNumberOfPassCodeDigits()
         for (i in 0 until numberOfPasscodeDigits) {
             val txt = layoutInflater.inflate(R.layout.passcode_edit_text, layoutCode, false) as EditText
             layoutCode.addView(txt)

@@ -67,7 +67,7 @@ class PassCodeViewModel(
     private var confirmingPassCode = false
 
     init {
-        numberOfPasscodeDigits = (getPassCode()?.length ?: getNumberOfPassCodeDigits())
+        numberOfPasscodeDigits = getEffectiveNumberOfPassCodeDigits()
     }
 
     fun onNumberClicked(number: Int) {
@@ -115,10 +115,10 @@ class PassCodeViewModel(
             val passCode = getPassCode()
             if (passCode != null && passCode.length < getNumberOfPassCodeDigits()) {
                 setMigrationRequired(true)
-                removePassCode()
                 _status.postValue(Event(Status(PasscodeAction.CHECK, PasscodeType.MIGRATION)))
+            } else {
+                _status.postValue(Event(Status(PasscodeAction.CHECK, PasscodeType.OK)))
             }
-            _status.postValue(Event(Status(PasscodeAction.CHECK, PasscodeType.OK)))
             resetNumberOfAttempts()
         } else {
             increaseNumberOfAttempts()
@@ -170,6 +170,13 @@ class PassCodeViewModel(
         val passCodeString = getPassCode()
         if (passCodeString.isNullOrEmpty()) return false
         return passcode == passCodeString
+    }
+
+    fun getEffectiveNumberOfPassCodeDigits(): Int {
+        val isMigrationCreate = action == PasscodeAction.CREATE &&
+                preferencesProvider.getBoolean(PassCodeActivity.PREFERENCE_MIGRATION_REQUIRED, false)
+        return if (isMigrationCreate) getNumberOfPassCodeDigits()
+        else getPassCode()?.length ?: getNumberOfPassCodeDigits()
     }
 
     fun getNumberOfPassCodeDigits(): Int {
