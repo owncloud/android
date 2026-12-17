@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [Changelog for unreleased](#changelog-for-owncloud-android-client-unreleased-unreleased)
+* [Changelog for 5.0.0](#changelog-for-owncloud-android-client-500-2026-12-17)
 * [Changelog for 4.8.4](#changelog-for-owncloud-android-client-484-2026-08-31)
 * [Changelog for 4.8.3](#changelog-for-owncloud-android-client-483-2026-07-21)
 * [Changelog for 4.8.2](#changelog-for-owncloud-android-client-482-2026-07-01)
@@ -36,12 +36,12 @@
 * [Changelog for 2.18.1](#changelog-for-owncloud-android-client-2181-2021-07-20)
 * [Changelog for 2.18.0](#changelog-for-owncloud-android-client-2180-2021-05-24)
 * [Changelog for 2.17 versions and below](#changelog-for-217-versions-and-below)
-# Changelog for ownCloud Android Client [unreleased] (UNRELEASED)
+# Changelog for ownCloud Android Client [5.0.0] (2026-12-17)
 
-The following sections list the changes in ownCloud Android Client unreleased relevant to
+The following sections list the changes in ownCloud Android Client 5.0.0 relevant to
 ownCloud admins and users.
 
-[unreleased]: https://github.com/owncloud/android/compare/v4.8.4...master
+[5.0.0]: https://github.com/owncloud/android/compare/v4.8.4...v5.0.0
 
 ## Summary
 
