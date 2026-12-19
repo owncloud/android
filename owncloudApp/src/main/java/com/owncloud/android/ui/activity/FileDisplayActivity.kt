@@ -105,6 +105,7 @@ import com.owncloud.android.presentation.files.details.FileDetailsFragment
 import com.owncloud.android.presentation.files.filelist.MainEmptyListFragment
 import com.owncloud.android.presentation.files.filelist.MainFileListFragment
 import com.owncloud.android.presentation.files.operations.FileOperation
+import com.owncloud.android.presentation.files.operations.FileOperationMessages
 import com.owncloud.android.presentation.files.operations.FileOperationsViewModel
 import com.owncloud.android.presentation.security.LockType
 import com.owncloud.android.presentation.security.SecurityEnforced
@@ -1022,11 +1023,9 @@ class FileDisplayActivity : FileActivity(),
             is UIResult.Success -> {
                 dismissLoadingDialog()
                 val listOfFilesRemoved = uiResult.data ?: return
-                val lastRemovedFile = listOfFilesRemoved.last()
-                val singleRemoval = listOfFilesRemoved.size == 1
-
-                if (singleRemoval) {
-                    showMessageInSnackbar(message = getString(R.string.remove_success_msg))
+                val lastRemovedFile = listOfFilesRemoved.lastOrNull() ?: return
+                FileOperationMessages.REMOVE.forSelection(listOfFilesRemoved)?.let {
+                    showMessageInSnackbar(message = it.resolve(resources))
                 }
 
                 // Clean second fragment and refresh first one
@@ -1091,11 +1090,12 @@ class FileDisplayActivity : FileActivity(),
                     spacesListViewModel.refreshSpacesFromServer()
                 }
                 if (uiResult.data.isNullOrEmpty()) {
-                    showCopyMoveSuccessSnackbar(isCopy = false)
+                    showCopyMoveSuccessSnackbar(FileOperationMessages.MOVE)
                 }
             }
 
             is UIResult.Error -> {
+                fileOperationsViewModel.consumeCopyMoveSelection()
                 dismissLoadingDialog()
 
                 uiResult.error?.let {
@@ -1142,11 +1142,12 @@ class FileDisplayActivity : FileActivity(),
                 // Refresh the spaces and update the quota
                 spacesListViewModel.refreshSpacesFromServer()
                 if (uiResult.data.isNullOrEmpty()) {
-                    showCopyMoveSuccessSnackbar(isCopy = true)
+                    showCopyMoveSuccessSnackbar(FileOperationMessages.COPY)
                 }
             }
 
             is UIResult.Error -> {
+                fileOperationsViewModel.consumeCopyMoveSelection()
                 dismissLoadingDialog()
 
                 uiResult.error?.let {
@@ -1162,8 +1163,9 @@ class FileDisplayActivity : FileActivity(),
         }
     }
 
-    private fun showCopyMoveSuccessSnackbar(isCopy: Boolean) {
-        val message = getString(if (isCopy) R.string.copy_file_correctly else R.string.move_file_correctly)
+    private fun showCopyMoveSuccessSnackbar(messages: FileOperationMessages) {
+        val selection = fileOperationsViewModel.consumeCopyMoveSelection()
+        val message = messages.forSelection(selection)?.resolve(resources) ?: return
         val targetFolderId = copyMoveTargetFolder?.id
         if (targetFolderId != null) {
             showSnackbarWithAction(

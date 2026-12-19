@@ -1,0 +1,7 @@
+Enhancement: Show accurate copy, move and removal messages
+
+Localized success messages have been added to distinguish files, folders and
+mixed selections and reflect the number of items processed.
+
+https://github.com/owncloud/android/issues/4823
+https://github.com/owncloud/android/pull/<PR_NUMBER>
