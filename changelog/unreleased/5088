@@ -1,0 +1,7 @@
+Enhancement: PR structure review skill for Claude Code
+
+A skill has been added that checks a pull request's structure — CI status, CLA
+signature, commit signing and sign-off, and changelog entry — and prints a
+plain-language report.
+
+https://github.com/owncloud/android/pull/5088
