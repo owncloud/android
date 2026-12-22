@@ -1,0 +1,8 @@
+Bugfix: Search hint and plain text upload in ReceiveExternalFilesActivity
+
+The toolbar title check in the upload chooser has been fixed to compare strings
+by value, so the search hint is no longer set while choosing a space. The
+temporary file created when sharing plain text has been closed properly even if
+writing fails.
+
+https://github.com/owncloud/android/pull/5083
