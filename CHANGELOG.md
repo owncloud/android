@@ -1,5 +1,6 @@
 # Table of Contents
 
+* [Changelog for unreleased](#changelog-for-owncloud-android-client-unreleased-unreleased)
 * [Changelog for 5.0.0](#changelog-for-owncloud-android-client-500-2026-12-17)
 * [Changelog for 4.8.4](#changelog-for-owncloud-android-client-484-2026-08-31)
 * [Changelog for 4.8.3](#changelog-for-owncloud-android-client-483-2026-07-21)
@@ -36,6 +37,27 @@
 * [Changelog for 2.18.1](#changelog-for-owncloud-android-client-2181-2021-07-20)
 * [Changelog for 2.18.0](#changelog-for-owncloud-android-client-2180-2021-05-24)
 * [Changelog for 2.17 versions and below](#changelog-for-217-versions-and-below)
+# Changelog for ownCloud Android Client [unreleased] (UNRELEASED)
+
+The following sections list the changes in ownCloud Android Client unreleased relevant to
+ownCloud admins and users.
+
+[unreleased]: https://github.com/owncloud/android/compare/v5.0.0...master
+
+## Summary
+
+* Enhancement - PR structure review skill for Claude Code: [#5088](https://github.com/owncloud/android/pull/5088)
+
+## Details
+
+* Enhancement - PR structure review skill for Claude Code: [#5088](https://github.com/owncloud/android/pull/5088)
+
+   A skill has been added that checks a pull request's structure — CI status, CLA
+   signature, commit signing and sign-off, and changelog entry — and prints a
+   plain-language report.
+
+   https://github.com/owncloud/android/pull/5088
+
 # Changelog for ownCloud Android Client [5.0.0] (2026-12-17)
 
 The following sections list the changes in ownCloud Android Client 5.0.0 relevant to
