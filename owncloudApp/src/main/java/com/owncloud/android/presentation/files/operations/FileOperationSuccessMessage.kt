@@ -32,9 +32,9 @@ internal enum class FileOperationMessages(
     @PluralsRes private val folders: Int,
     @PluralsRes private val items: Int,
 ) {
-    COPY(R.plurals.files_copied, R.plurals.folders_copied, R.plurals.items_copied),
-    MOVE(R.plurals.files_moved, R.plurals.folders_moved, R.plurals.items_moved),
-    REMOVE(R.plurals.files_removed, R.plurals.folders_removed, R.plurals.items_removed);
+    COPY(R.plurals.copy_files_correctly, R.plurals.copy_folders_correctly, R.plurals.copy_items_correctly),
+    MOVE(R.plurals.move_files_correctly, R.plurals.move_folders_correctly, R.plurals.move_items_correctly),
+    REMOVE(R.plurals.remove_files_correctly, R.plurals.remove_folders_correctly, R.plurals.remove_items_correctly);
 
     fun forSelection(selection: Collection<OCFile>): FileOperationSuccessMessage? {
         if (selection.isEmpty()) return null
