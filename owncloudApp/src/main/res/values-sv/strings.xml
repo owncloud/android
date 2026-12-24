@@ -325,7 +325,6 @@
     <string name="confirmation_remove_public_share_title">Ta bort länk</string>
     <string name="confirmation_remove_private_share_title">Ta bort privat delning</string>
     <string name="confirmation_remove_share_message">Vill du sluta dela med %1$s\?</string>
-    <string name="remove_success_msg">Borttagningen lyckades</string>
     <string name="remove_fail_msg">Det gick inte att ta bort</string>
     <string name="rename_dialog_title">Ange ett nytt namn</string>
     <string name="rename_local_fail_msg">Den lokala kopian kunde inte döpas om. Försök med ett annat namn</string>
