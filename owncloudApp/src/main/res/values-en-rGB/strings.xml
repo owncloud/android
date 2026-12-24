@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">Remove link</string>
     <string name="confirmation_remove_private_share_title">Remove private share</string>
     <string name="confirmation_remove_share_message">Do you want to stop sharing with %1$s?</string>
-    <string name="remove_success_msg">Removal succeeded</string>
     <string name="remove_fail_msg">Removal failed</string>
     <string name="rename_dialog_title">Enter a new name</string>
     <string name="rename_local_fail_msg">Local copy could not be renamed; try a different name</string>

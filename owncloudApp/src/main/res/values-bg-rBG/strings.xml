@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">Изтриване на връзка</string>
     <string name="confirmation_remove_private_share_title">Изтриване на поверително споделяне</string>
     <string name="confirmation_remove_share_message">Искате ли да спрете споделянето с %1$s\?</string>
-    <string name="remove_success_msg">Премахването е успешно</string>
     <string name="remove_fail_msg">Премахването е неуспешно</string>
     <string name="rename_dialog_title">Въведете ново име</string>
     <string name="rename_local_fail_msg">Локалното копие не може да бъде преименувано; опитайте с друго име</string>

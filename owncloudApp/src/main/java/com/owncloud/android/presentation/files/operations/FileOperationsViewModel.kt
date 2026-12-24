@@ -113,6 +113,7 @@ class FileOperationsViewModel(
     val openDialogs = mutableListOf<FileAlreadyExistsDialog>()
 
     // Used to save the last operation folder
+    private val copyMoveSelection = CopyMoveSelection()
     private var lastTargetFolder: OCFile? = null
 
     fun performOperation(fileOperation: FileOperation) {
@@ -174,6 +175,8 @@ class FileOperationsViewModel(
         )
     }
 
+    internal fun consumeCopyMoveSelection(): List<OCFile> = copyMoveSelection.consume()
+
     private fun copyOperation(fileOperation: FileOperation.CopyOperation) {
         val targetFolder = if (fileOperation.targetFolder != null) {
             lastTargetFolder = fileOperation.targetFolder
@@ -182,6 +185,7 @@ class FileOperationsViewModel(
             lastTargetFolder
         }
         targetFolder?.let { folder ->
+            copyMoveSelection.update(fileOperation.listOfFilesToCopy, fileOperation.replace)
             runUseCaseWithResult(
                 coroutineDispatcher = coroutinesDispatcherProvider.io,
                 liveData = _copyFileLiveData,
@@ -205,6 +209,7 @@ class FileOperationsViewModel(
             lastTargetFolder
         }
         targetFolder?.let { folder ->
+            copyMoveSelection.update(fileOperation.listOfFilesToMove, fileOperation.replace)
             runUseCaseWithResult(
                 coroutineDispatcher = coroutinesDispatcherProvider.io,
                 liveData = _moveFileLiveData,
