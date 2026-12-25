@@ -75,7 +75,7 @@ public class DisplayUtils {
         mimeType2HumanReadable.put("image/png", "PNG image");
         mimeType2HumanReadable.put("image/bmp", "Bitmap image");
         mimeType2HumanReadable.put("image/gif", "GIF image");
-        mimeType2HumanReadable.put("image/svg+xml", "JPEG image");
+        mimeType2HumanReadable.put("image/svg+xml", "SVG image");
         mimeType2HumanReadable.put("image/tiff", "TIFF image");
         // music
         mimeType2HumanReadable.put("audio/mpeg", "MP3 music file");
@@ -104,13 +104,13 @@ public class DisplayUtils {
                 attachedSuff++;
             }
 
-            BigDecimal readableResult = new BigDecimal(result).setScale(
+            BigDecimal readableResult = BigDecimal.valueOf(result).setScale(
                     sizeScales[attachedSuff],
-                    BigDecimal.ROUND_HALF_UP
+                    RoundingMode.HALF_UP
             ).stripTrailingZeros();
 
             if (!includeMultipleDecimals && readableResult.scale() > 0) { // Only for decimal numbers
-                readableResult = readableResult.setScale(1, BigDecimal.ROUND_HALF_UP);
+                readableResult = readableResult.setScale(1, RoundingMode.HALF_UP);
             }
 
             // Unscale only values with ten exponent
