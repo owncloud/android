@@ -1,0 +1,5 @@
+Bugfix: Fix SVG MIME label and BigDecimal rounding in DisplayUtils
+
+The human-readable label for image/svg+xml has been updated from JPEG image to SVG image, and BigDecimal.valueOf with RoundingMode.HALF_UP has been adopted in DisplayUtils.bytesToHumanReadable to avoid binary floating-point rounding drift.
+
+https://github.com/owncloud/android/pull/5091
