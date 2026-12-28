@@ -781,7 +781,7 @@ public class ReceiveExternalFilesActivity extends FileActivity
         menu.removeItem(menu.findItem(R.id.action_share_current_folder).getItemId());
 
         Toolbar toolbar = findViewById(R.id.standard_toolbar);
-        if (getString(R.string.choose_upload_space) != toolbar.getTitle()) {
+        if (!getString(R.string.choose_upload_space).equals(String.valueOf(toolbar.getTitle()))) {
             mSearchView.setQueryHint(getString(R.string.actionbar_search));
         }
         return true;
@@ -1066,9 +1066,9 @@ public class ReceiveExternalFilesActivity extends FileActivity
         String content = getIntent().getStringExtra(Intent.EXTRA_TEXT);
         try {
             tmpFile = new File(getCacheDir(), fileName);
-            FileOutputStream outputStream = new FileOutputStream(tmpFile);
-            outputStream.write(content.getBytes());
-            outputStream.close();
+            try (FileOutputStream outputStream = new FileOutputStream(tmpFile)) {
+                outputStream.write(content.getBytes());
+            }
 
         } catch (IOException e) {
             Timber.w(e, "Failed to create temp file for uploading plain text: %s", e.getMessage());
