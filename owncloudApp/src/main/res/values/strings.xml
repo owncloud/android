@@ -325,15 +325,15 @@
     <string name="confirmation_remove_public_share_title">Remove link</string>
     <string name="confirmation_remove_private_share_title">Remove private share</string>
     <string name="confirmation_remove_share_message">Do you want to stop sharing with %1$s?</string>
-    <plurals name="files_removed">
+    <plurals name="remove_files_correctly">
         <item quantity="one">%1$d file removed correctly</item>
         <item quantity="other">%1$d files removed correctly</item>
     </plurals>
-    <plurals name="folders_removed">
+    <plurals name="remove_folders_correctly">
         <item quantity="one">%1$d folder removed correctly</item>
         <item quantity="other">%1$d folders removed correctly</item>
     </plurals>
-    <plurals name="items_removed">
+    <plurals name="remove_items_correctly">
         <item quantity="one">%1$d item removed correctly</item>
         <item quantity="other">%1$d items removed correctly</item>
     </plurals>
@@ -463,15 +463,15 @@
     <string name="move_file_invalid_into_descendent">It is not possible to move a folder into a descendant.</string>
     <string name="move_file_invalid_overwrite">The file exists already in the destination folder.</string>
     <string name="move_file_error">An error occurred while trying to move this file or folder.</string>
-    <plurals name="files_moved">
+    <plurals name="move_files_correctly">
         <item quantity="one">%1$d file moved correctly</item>
         <item quantity="other">%1$d files moved correctly</item>
     </plurals>
-    <plurals name="folders_moved">
+    <plurals name="move_folders_correctly">
         <item quantity="one">%1$d folder moved correctly</item>
         <item quantity="other">%1$d folders moved correctly</item>
     </plurals>
-    <plurals name="items_moved">
+    <plurals name="move_items_correctly">
         <item quantity="one">%1$d item moved correctly</item>
         <item quantity="other">%1$d items moved correctly</item>
     </plurals>
@@ -479,15 +479,15 @@
     <string name="copy_file_invalid_into_descendent">It is not possible to copy a folder into a descendant.</string>
     <string name="copy_file_invalid_overwrite">The file exists already in the destination folder.</string>
     <string name="copy_file_error">An error occurred while trying to copy this file or folder.</string>
-    <plurals name="files_copied">
+    <plurals name="copy_files_correctly">
         <item quantity="one">%1$d file copied correctly</item>
         <item quantity="other">%1$d files copied correctly</item>
     </plurals>
-    <plurals name="folders_copied">
+    <plurals name="copy_folders_correctly">
         <item quantity="one">%1$d folder copied correctly</item>
         <item quantity="other">%1$d folders copied correctly</item>
     </plurals>
-    <plurals name="items_copied">
+    <plurals name="copy_items_correctly">
         <item quantity="one">%1$d item copied correctly</item>
         <item quantity="other">%1$d items copied correctly</item>
     </plurals>
