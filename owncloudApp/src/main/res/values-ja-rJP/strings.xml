@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">リンクを削除</string>
     <string name="confirmation_remove_private_share_title">プライベート・シェアを削除</string>
     <string name="confirmation_remove_share_message">%1$s との共有を停止しますか？</string>
-    <string name="remove_success_msg">削除に成功しました</string>
     <string name="remove_fail_msg">削除を完了できませんでした</string>
     <string name="rename_dialog_title">新しい名前を入力</string>
     <string name="rename_local_fail_msg">ローカルコピーの名前の変更ができませんでした。別の名前で試してみてください</string>
@@ -451,12 +450,10 @@
     <string name="move_file_invalid_into_descendent">フォルダーを子孫に移動することはできません。</string>
     <string name="move_file_invalid_overwrite">ファイルは保存先フォルダに既に存在する。</string>
     <string name="move_file_error">このファイルまたはフォルダを移動しようとしてエラーが発生しました。</string>
-    <string name="move_file_correctly">正しく移動されました</string>
 
     <string name="copy_file_invalid_into_descendent">フォルダを子孫にコピーすることはできません。</string>
     <string name="copy_file_invalid_overwrite">ファイルは保存先フォルダに既に存在する。</string>
     <string name="copy_file_error">このファイルまたはフォルダをコピーしようとしてエラーが発生しました。</string>
-    <string name="copy_file_correctly">正しくコピーされました</string>
 
     <string name="go_to_destination_folder">フォルダーを開く</string>
 

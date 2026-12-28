@@ -323,7 +323,6 @@
     <string name="confirmation_remove_account_alert_camera_uploads">ການລຶບບັນຊີນີ້ຈະປິດໃຊ້ງານການອັບໂຫຼດອັດຕະໂນມັດສຳລັບບັນຊີນີ້. ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການດຳເນີນການຕໍ່\?</string>
     <string name="confirmation_remove_public_share_title">ຢືນຢັນການລຶບ</string>
     <string name="confirmation_remove_private_share_title">ຢືນຢັນການລຶບ</string>
-    <string name="remove_success_msg">ລຶບສຳເລັດ</string>
     <string name="remove_fail_msg">ບໍ່ສາມາດລຶບໄດ້</string>
     <string name="rename_dialog_title">ປ່ຽນຊື່</string>
     <string name="rename_local_fail_msg">ບໍ່ສາມາດປ່ຽນຊື່ໃນເຄື່ອງໄດ້, ລອງປ່ຽນຊື່ໃນເຊີບເວີ</string>
@@ -450,12 +449,10 @@
     <string name="move_file_invalid_into_descendent">ບໍ່ສາມາດຍ້າຍໂຟລເດີເຂົ້າໄປໃນໂຟລເດີຍ່ອຍຂອງມັນເອງ.</string>
     <string name="move_file_invalid_overwrite">ລາຍການ %1$s ມີຢູ່ແລ້ວ.</string>
     <string name="move_file_error">ເກີດຂໍ້ຜິດພາດໃນຂະນະທີ່ພະຍາຍາມຍ້າຍໄຟລ໌.</string>
-    <string name="move_file_correctly">ຍ້າຍລາຍການ(s)ສຳເລັດແລ້ວ</string>
 
     <string name="copy_file_invalid_into_descendent">ບໍ່ສາມາດສຳເນົາໂຟລເດີເຂົ້າໄປໃນໂຟລເດີຍ່ອຍຂອງມັນເອງ.</string>
     <string name="copy_file_invalid_overwrite">ລາຍການ %1$s ມີຢູ່ແລ້ວ.</string>
     <string name="copy_file_error">ເກີດຂໍ້ຜິດພາດໃນຂະນະທີ່ພະຍາຍາມສຳເນົາໄຟລ໌.</string>
-    <string name="copy_file_correctly">ສຳເນົາລາຍການ(s)ສຳເລັດແລ້ວ</string>
 
     <string name="go_to_destination_folder">ເປີດໂຟນເດີ</string>
 

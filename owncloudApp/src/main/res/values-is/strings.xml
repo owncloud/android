@@ -206,7 +206,6 @@
   <string name="confirmation_remove_local">Einungis staðvært</string>
   <string name="confirmation_remove_account_alert">Ertu viss um að þú viljir fjarlægja %1$s aðganginn?</string>
   <string name="confirmation_remove_public_share_title">Fjarlægja tengil</string>
-  <string name="remove_success_msg">Fjarlæging tókst</string>
   <string name="remove_fail_msg">Fjarlæging mistókst</string>
   <string name="rename_dialog_title">Settu inn nýtt nafn</string>
   <string name="rename_local_fail_msg">Ekki var hægt að endurnefna staðvært afrit; prófaðu annað nafn</string>

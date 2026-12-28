@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">Eliminar enlace</string>
     <string name="confirmation_remove_private_share_title">Eliminar compartición privada</string>
     <string name="confirmation_remove_share_message">Quiere realmente dejar de compartir con %1$s\?</string>
-    <string name="remove_success_msg">Borrado correctamente</string>
     <string name="remove_fail_msg">El borrado no pudo ser completado</string>
     <string name="rename_dialog_title">Introduzca un nombre nuevo</string>
     <string name="rename_local_fail_msg">No se pudo cambiar el nombre de la copia local, trata con un nombre differente</string>
@@ -451,12 +450,10 @@
     <string name="move_file_invalid_into_descendent">No es posible mover una carpeta dentro de sí misma.</string>
     <string name="move_file_invalid_overwrite">El fichero ya existe en la carpeta destino.</string>
     <string name="move_file_error">Ocurrió un error mientras se intentaba mover este fichero o carpeta.</string>
-    <string name="move_file_correctly">Elemento(s) movidos correctamente</string>
 
     <string name="copy_file_invalid_into_descendent">No es posible copiar una carpeta dentro de sí misma.</string>
     <string name="copy_file_invalid_overwrite">El fichero ya existe en la carpeta destino.</string>
     <string name="copy_file_error">Ocurrió un error mientras se intentaba copiar este fichero o carpeta.</string>
-    <string name="copy_file_correctly">Elemento(s) copiados correctamente</string>
 
     <string name="go_to_destination_folder">Abrir carpeta</string>
 

@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">Изтриване на връзка</string>
     <string name="confirmation_remove_private_share_title">Изтриване на поверително споделяне</string>
     <string name="confirmation_remove_share_message">Искате ли да спрете споделянето с %1$s\?</string>
-    <string name="remove_success_msg">Премахването е успешно</string>
     <string name="remove_fail_msg">Премахването е неуспешно</string>
     <string name="rename_dialog_title">Въведете ново име</string>
     <string name="rename_local_fail_msg">Локалното копие не може да бъде преименувано; опитайте с друго име</string>
@@ -451,12 +450,10 @@
     <string name="move_file_invalid_into_descendent">Не е възможно папка да бъде преместена в своя подпапка.</string>
     <string name="move_file_invalid_overwrite">Файлът вече съществува в местоназначението на папката.</string>
     <string name="move_file_error">Възникна грешка при опит за преместване на този файл или папка.</string>
-    <string name="move_file_correctly">Елемент(и) са преместени успешно</string>
 
     <string name="copy_file_invalid_into_descendent">Не е възможно папка да бъде копирана в своя подпапка.</string>
     <string name="copy_file_invalid_overwrite">Файлът вече съществува в местоназначението на папката.</string>
     <string name="copy_file_error">Възникна грешка при опит за копиране на този файл или папка.</string>
-    <string name="copy_file_correctly">Елемент(и) са копирани успешно</string>
 
     <string name="go_to_destination_folder">Отваряне на папката</string>
 
