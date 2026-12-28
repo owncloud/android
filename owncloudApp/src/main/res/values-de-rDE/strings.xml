@@ -323,7 +323,6 @@
     <string name="confirmation_remove_account_alert_camera_uploads">Für dieses Konto sind Kamera-Uploads eingerichtet. Wenn Sie das Konto entfernen, werden die Kamera-Uploads deaktiviert. Möchten Sie das Konto %1$s wirklich entfernen? </string>
     <string name="confirmation_remove_public_share_title">Link entfernen</string>
     <string name="confirmation_remove_private_share_title">Private Freigabe entfernen</string>
-    <string name="remove_success_msg">Erfolgreich gelöscht</string>
     <string name="remove_fail_msg">Löschvorgang fehlgeschlagen.</string>
     <string name="rename_dialog_title">Geben Sie einen neuen Namen ein</string>
     <string name="rename_local_fail_msg">Die lokale Kopie konnte nicht umbenannt werden. Versuchen Sie es mit einem anderen Namen.</string>
@@ -449,12 +448,10 @@
     <string name="move_file_invalid_into_descendent">Es ist nicht möglich, einen Ordner in einen seiner Unterordner zu verschieben.</string>
     <string name="move_file_invalid_overwrite">Die Datei ist bereits im Zielordner vorhanden.</string>
     <string name="move_file_error">Es ist ein Fehler beim Verschieben dieser Datei oder dieses Ordners aufgetreten.</string>
-    <string name="move_file_correctly">Gegenstand wurde(n) korrekt verschoben</string>
 
     <string name="copy_file_invalid_into_descendent">Es ist nicht möglich, einen Ordner in einen seiner Unterordner zu kopieren.</string>
     <string name="copy_file_invalid_overwrite">Die Datei ist bereits im Zielordner vorhanden.</string>
     <string name="copy_file_error">Es ist ein Fehler beim Kopieren dieser Datei oder dieses Ordners aufgetreten.</string>
-    <string name="copy_file_correctly">Artikel wurde(n) erfolgreich kopiert</string>
 
     <string name="go_to_destination_folder">Ordner öffnen</string>
 

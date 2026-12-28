@@ -322,7 +322,6 @@
     <string name="confirmation_remove_public_share_title">Hiqe lidhjen</string>
     <string name="confirmation_remove_private_share_title">Hiqe pjesën private</string>
     <string name="confirmation_remove_share_message">Doni të ndalet ndarja me %1$s?</string>
-    <string name="remove_success_msg">Heqja doli me sukses</string>
     <string name="remove_fail_msg">Heqja dështoi</string>
     <string name="rename_dialog_title">Jepni një emër të ri</string>
     <string name="rename_local_fail_msg">Kopja vendore s\’u riemërtua dot; provoni një emër tjetër</string>
@@ -449,12 +448,10 @@
     <string name="move_file_invalid_into_descendent">S\’është e mundur të zhvendoset një dosje në një tjetër brenda saj.</string>
     <string name="move_file_invalid_overwrite">Kartela gjendet tashmë te dosja vendmbërritje.</string>
     <string name="move_file_error">Ndodhi një gabim teksa përpiqej të zhvendosej kjo kartelë apo dosje.</string>
-    <string name="move_file_correctly">U hoq saktësisht objekti(et)</string>
 
     <string name="copy_file_invalid_into_descendent">S\’është e mundur të kopjohet një dosje në një tjetër brenda saj.</string>
     <string name="copy_file_invalid_overwrite">Kartela gjendet tashmë te dosja vendmbërritje.</string>
     <string name="copy_file_error">Ndodhi një gabim teksa përpiqej të kopjohej kjo kartelë apo dosje.</string>
-    <string name="copy_file_correctly">Objekti(et) u kopjuan saktësisht</string>
 
     <string name="go_to_destination_folder">Hap Dosje</string>
 

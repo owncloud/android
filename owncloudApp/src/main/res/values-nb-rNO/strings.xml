@@ -225,7 +225,6 @@
   <string name="confirmation_remove_local">Kun lokalt</string>
   <string name="confirmation_remove_account_alert">Vil du virkelig fjerne kontoen %1$s?</string>
   <string name="confirmation_remove_public_share_title">Fjern lenke</string>
-  <string name="remove_success_msg">Fjerning var vellykket</string>
   <string name="remove_fail_msg">Fjerning mislyktes</string>
   <string name="rename_dialog_title">Skriv inn et nytt navn</string>
   <string name="rename_local_fail_msg">Lokal kopi kunne ikke endre navn; prøv et annet navn</string>

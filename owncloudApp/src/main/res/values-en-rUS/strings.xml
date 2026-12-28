@@ -324,7 +324,6 @@
     <string name="confirmation_remove_public_share_title">Remove link</string>
     <string name="confirmation_remove_private_share_title">Remove private share</string>
     <string name="confirmation_remove_share_message">Do you want to stop sharing with %1$s\?</string>
-    <string name="remove_success_msg">Removal succeeded</string>
     <string name="remove_fail_msg">Removal failed</string>
     <string name="rename_dialog_title">Enter a new name</string>
     <string name="rename_local_fail_msg">Local copy could not be renamed; try a different name</string>
@@ -451,12 +450,10 @@
     <string name="move_file_invalid_into_descendent">It is not possible to move a folder into a descendant.</string>
     <string name="move_file_invalid_overwrite">The file exists already in the destination folder.</string>
     <string name="move_file_error">An error occurred while trying to move this file or folder.</string>
-    <string name="move_file_correctly">Item(s) moved correctly</string>
 
     <string name="copy_file_invalid_into_descendent">It is not possible to copy a folder into a descendant.</string>
     <string name="copy_file_invalid_overwrite">The file exists already in the destination folder.</string>
     <string name="copy_file_error">An error occurred while trying to copy this file or folder.</string>
-    <string name="copy_file_correctly">Item(s) copied correctly</string>
 
     <string name="go_to_destination_folder">Open Folder</string>
 
