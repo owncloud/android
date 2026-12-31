@@ -25,7 +25,7 @@
     <string name="drawer_quota">Använt %1$s av %2$s (%3$s %%)</string>
     <string name="drawer_exceeded_quota">Lagringsutrymme fullt</string>
     <string name="drawer_nearing_quota">Lagringsutrymmet är nästan fullt</string>
-    <string name="drawer_critical_quota">Lagringsutrymme nästan helt fullt</string>
+    <string name="drawer_critical_quota">Lagringsutrymmet är nästan helt fullt</string>
     <string name="drawer_unavailable_free_storage">%1$s används</string>
     <string name="drawer_unavailable_used_storage">Ingen information om lagringsanvändning tillgänglig</string>
     <string name="drawer_feedback">Återkoppling</string>
@@ -34,7 +34,7 @@
     <string name="prefs_subsection_more">Mer</string>
     <string name="prefs_subsection_security">Säkerhet</string>
     <string name="prefs_subsection_whatsnew">Vad är nytt i den senaste versionen?</string>
-    <string name="prefs_subsection_security_summary">Ställ in ett lås för att komma åt appen och tillåt interaktion med andra synliga fönster</string>
+    <string name="prefs_subsection_security_summary">Ställ in ett lås för åtkomst till appen och tillåt tryck genom andra synliga fönster</string>
     <string name="prefs_subsection_logging_summary">Följ loggar som skapas när appen körs</string>
     <string name="prefs_subsection_more_summary">Appinformation, återkoppling med mera</string>
     <string name="prefs_passcode">Lås med kod</string>
@@ -48,7 +48,7 @@
     <string name="prefs_lock_access_from_document_provider">Lås åtkomsten via dokumentleverantören</string>
     <string name="prefs_lock_access_from_document_provider_summary">Spärra andra appar från att komma åt kontonas filer via Androids inbyggda dokumentväljare.</string>
     <string name="prefs_touches_with_other_visible_windows">Tryck genom överlappande fönster</string>
-    <string name="prefs_touches_with_other_visible_windows_summary">Tillåt tryck när en annan apps fönster täcker vyn. Aktivera det här alternativet om du använder appar för ljusfiltrering.</string>
+    <string name="prefs_touches_with_other_visible_windows_summary">Tillåt tryck när ett annat synligt fönster täcker vyn. Aktivera det här alternativet om du använder appar för ljusfiltrering.</string>
     <string name="confirmation_touches_with_other_windows_title">Vill du verkligen aktivera den här funktionen?</string>
     <string name="confirmation_touches_with_other_windows_message">Använd den här funktionen på egen risk. En skadlig app kan försöka lura dig att omedvetet utföra vissa åtgärder genom att använda andra vyer.</string>
     <string name="prefs_subsection_picture_uploads">Automatisk bilduppladdning</string>
@@ -79,7 +79,7 @@
     <string name="prefs_help">Hjälp</string>
     <string name="prefs_sync_calendar_contacts">Synkronisera dina kontakter, kalendrar och uppgifter</string>
     <string name="prefs_sync_calendar_contacts_summary">Installera DAVx⁵</string>
-    <string name="prefs_access_document_provider">Öppna dokumentleverantören</string>
+    <string name="prefs_access_document_provider">Öppna dokumentväljaren</string>
     <string name="prefs_access_document_provider_summary">Rekommenderad app för att bläddra bland filerna på enheten via Androids inbyggda filväljare</string>
     <string name="prefs_recommend">Rekommendera till en vän</string>
     <string name="prefs_feedback">Återkoppling</string>
@@ -118,7 +118,7 @@
     <string name="auth_failure_snackbar">Autentisering misslyckades. Logga in igen för att återfå åtkomst.</string>
     <string name="server_not_supported">Serverversionen är lägre än 10 och stöds inte. Uppgradera servern till en nyare version.</string>
     <string name="auth_failure_snackbar_action">Byt konto</string>
-    <string name="auth_oauth_failure">Åtkomsttokenen har upphört att gälla eller blivit ogiltig. Logga in igen för att återfå åtkomsten.</string>
+    <string name="auth_oauth_failure">Åtkomsttoken har löpt ut eller blivit ogiltig. Logga in igen för att återfå åtkomst.</string>
     <string name="auth_oauth_failure_snackbar_action">Logga in</string>
     <string name="auth_check_server">Kontrollera servern</string>
     <string name="auth_host_url">Serveradress https://…</string>
@@ -139,7 +139,7 @@
     <string name="uploader_error_title_file_cannot_be_uploaded">Filen kan inte laddas upp</string>
     <string name="uploader_error_message_read_permission_not_granted">%1$s har inte behörighet att läsa en mottagen fil.</string>
     <string name="uploader_error_message_source_file_not_found">Filen som ska laddas upp hittades inte på den angivna platsen. Kontrollera att den finns.</string>
-    <string name="uploader_error_message_source_file_not_copied">Ett fel uppstod när filen kopierades till en tillfällig mapp. Försök skicka filen igen.</string>
+    <string name="uploader_error_message_source_file_not_copied">Ett fel uppstod när filen kopierades till en tillfällig mapp. Försök att skicka filen igen.</string>
     <string name="file_list_seconds_ago">sekunder sedan</string>
     <string name="file_list_empty_title_all_files">Här finns inga filer</string>
     <string name="spaces_list_empty_title">Inga utrymmen</string>
@@ -149,7 +149,7 @@
     <string name="file_list_empty_subtitle_all_files">Ladda upp innehåll eller synkronisera med dina enheter!</string>
     <string name="light_users_subtitle">Det personliga utrymmet är inte tillgängligt</string>
     <string name="shares_list_empty_title">Inga delningar</string>
-    <string name="shares_list_empty_subtitle">Du samarbetar inte med andra personers resurser.</string>
+    <string name="shares_list_empty_subtitle">Du samarbetar inte kring andra användares resurser.</string>
     <string name="shares_list_shared_by">Delad av %1$s</string>
     <string name="spaces_list_empty_subtitle">Du har inte tillgång till något utrymme!</string>
     <string name="file_list_empty_subtitle_available_offline">Filer och mappar som du markerar som tillgängliga offline visas här.</string>
@@ -161,7 +161,7 @@
     <string name="upload_list_empty_subtitle">Ladda upp något så kommer det att visas här.</string>
     <string name="upload_to">Ladda upp till %1$s</string>
     <string name="pick_document_type">Välj vilken typ av dokument du vill skapa:</string>
-    <string name="upload_files_title">Filer</string>
+    <string name="upload_files_title"> Filer </string>
     <string name="filedetails_size">Storlek:</string>
     <string name="filedetails_type">Typ:</string>
     <string name="filedetails_created">Skapad:</string>
@@ -177,7 +177,7 @@
     <string name="common_no">Nej</string>
     <string name="common_cancel_sync">Avbryt synkronisering</string>
     <string name="common_back">Tillbaka</string>
-    <string name="common_loading">Laddar…</string>
+    <string name="common_loading">Laddar …</string>
     <string name="common_error_unknown">okänt fel</string>
     <string name="common_pending">Väntar</string>
     <string name="common_important">Viktigt</string>
@@ -204,13 +204,13 @@
     <string name="uploads_view_group_current_uploads">Pågående</string>
     <string name="uploads_view_group_failed_uploads">Misslyckade (tryck för att försöka igen)</string>
     <string name="uploads_view_group_finished_uploads">Uppladdade</string>
-    <string name="uploads_view_group_queued_uploads">Köade</string>
+    <string name="uploads_view_group_queued_uploads">I kö</string>
     <string name="uploads_view_group_file_count">%d filer</string>
     <string name="uploads_view_group_file_count_single">%d fil</string>
     <string name="uploads_view_upload_status_succeeded">Slutförd</string>
     <string name="uploads_view_upload_status_cancelled">Avbruten</string>
     <string name="uploads_view_upload_status_failed_connection_error">Anslutningsfel</string>
-    <string name="uploads_view_upload_status_failed_credentials_error">Fel med inloggningsuppgifter</string>
+    <string name="uploads_view_upload_status_failed_credentials_error">Fel i inloggningsuppgifterna</string>
     <string name="uploads_view_upload_status_failed_folder_error">Mappfel</string>
     <string name="uploads_view_upload_status_failed_file_error">Filfel</string>
     <string name="uploads_view_upload_status_failed_localfile_error">Den lokala filen hittades inte</string>
@@ -224,33 +224,33 @@
     <string name="uploads_view_unsupported_media_type">Medietypen stöds inte</string>
     <string name="uploader_upload_enqueued_ticker">%1$s har lagts i kö för uppladdning</string>
     <string name="uploader_upload_canceled_ticker">Uppladdningen avbröts</string>
-    <string name="downloader_download_canceled_ticker">Nedladdning avbruten</string>
+    <string name="downloader_download_canceled_ticker">Nedladdningen avbröts</string>
     <string name="downloader_download_enqueued_ticker">Nedladdningen av %1$s har lagts i kö</string>
-    <string name="downloader_download_in_progress_ticker">Laddar ned…</string>
+    <string name="downloader_download_in_progress_ticker">Laddar ned …</string>
     <string name="downloader_download_succeeded_ticker">Nedladdningen slutfördes</string>
     <string name="downloader_download_succeeded_content">%1$s har laddats ned</string>
     <string name="downloader_download_failed_ticker">Nedladdningen misslyckades</string>
     <string name="downloader_preview_failed_ticker">Det gick inte att visa filen</string>
     <string name="downloader_download_failed_content">Nedladdningen av %1$s kunde inte slutföras</string>
     <string name="downloader_not_downloaded_yet">Inte nedladdad ännu</string>
-    <string name="downloader_download_failed_credentials_error">Nedladdningen misslyckades, du måste logga in igen.</string>
+    <string name="downloader_download_failed_credentials_error">Nedladdningen misslyckades. Du måste logga in igen.</string>
     <string name="common_choose_account">Välj konto</string>
     <string name="sync_fail_ticker">Synkronisering misslyckades</string>
-    <string name="sync_fail_ticker_unauthorized">Synkronisering misslyckades, du måste logga in igen.</string>
+    <string name="sync_fail_ticker_unauthorized">Synkroniseringen misslyckades. Du måste logga in igen.</string>
     <string name="sync_fail_content">Synkronisering av %1$s kunde inte slutföras.</string>
     <string name="sync_fail_content_unauthorized">Felaktigt lösenord för %1$s</string>
     <string name="sync_current_folder_was_removed">Mappen %1$s finns inte längre.</string>
 
     <string name="pass_code_enter_pass_code">Ange din kod.</string>
     <string name="pass_code_configure_your_pass_code">Ange din kod.</string>
-    <string name="pass_code_configure_your_pass_code_migration">Skriv in en ny %1$d-siffrig kod.</string>
+    <string name="pass_code_configure_your_pass_code_migration">Ange en ny %1$d-siffrig kod.</string>
     <string name="pass_code_configure_your_pass_code_explanation">Du måste ange koden varje gång appen startar.</string>
     <string name="pass_code_reenter_your_pass_code">Ange koden igen.</string>
     <string name="pass_code_remove_your_pass_code">Ta bort koden.</string>
     <string name="pass_code_mismatch">Koderna stämmer inte överens.</string>
     <string name="pass_code_wrong">Ogiltig kod</string>
-    <string name="numberkeyboard_backspace_button_content_description">Backstegsknapp</string>
-    <string name="numberkeyboard_biometric_button_content_description">Knapp för biometrisk inloggning</string>
+    <string name="numberkeyboard_backspace_button_content_description">Knapp för backsteg</string>
+    <string name="numberkeyboard_biometric_button_content_description">Knapp för biometrisk upplåsning</string>
 
     <string name="numberkeyboard_zero">0</string>
     <string name="numberkeyboard_one">1</string>
@@ -265,17 +265,17 @@
 
     <string name="lock_time_try_again">Försök igen om %1$s</string>
 
-    <string name="biometric_not_enrolled">Registrera minst ett biometriskt kännetecken för att använda den här funktionen.</string>
+    <string name="biometric_not_enrolled">Registrera minst en biometrisk identifieringsmetod för att använda den här funktionen.</string>
     <string name="biometric_prompt_title">Biometrisk inloggning</string>
     <string name="biometric_prompt_subtitle">Logga in med dina biometriska uppgifter.</string>
     <string name="biometric_dialog_title">Vill du även aktivera biometrisk säkerhet\?</string>
-    <string name="biometric_not_available">Biometrisk upplåsning är inte tillgänglig eftersom systemet inte kunde tillhandahålla den</string>
+    <string name="biometric_not_available">Biometrisk upplåsning är inte tillgänglig eftersom systemet inte kunde tillhandahålla funktionen</string>
 
-    <string name="media_notif_ticker">%1$s musikspelare</string>
+    <string name="media_notif_ticker">Musikspelare för %1$s</string>
     <string name="media_state_playing">%1$s (spelar)</string>
     <string name="media_state_loading">%1$s (läser in)</string>
     <string name="media_event_done">Uppspelningen av %1$s är klar</string>
-    <string name="media_err_nothing_to_play">Ingen fil hittades</string>
+    <string name="media_err_nothing_to_play">Ingen mediefil hittades</string>
     <string name="media_err_not_in_owncloud">Filen hör inte till något giltigt konto</string>
     <string name="media_err_unsupported">Kodeken stöds inte</string>
     <string name="media_err_io">Filen gick inte att läsa</string>
@@ -295,9 +295,9 @@
     <string name="auth_trying_to_login">Försöker logga in…</string>
     <string name="auth_connection_established">Anslutningen har upprättats</string>
     <string name="auth_testing_connection">Testar anslutningen</string>
-    <string name="auth_not_configured_title">Serverkonfigurationen har felaktigt format</string>
+    <string name="auth_not_configured_title">Serverkonfigurationen har ogiltigt format</string>
     <string name="auth_account_not_new">Det finns redan ett konto för samma användare och server på enheten.</string>
-    <string name="auth_account_not_the_same">Den angivna användaren är inte samma användare som det här kontot.</string>
+    <string name="auth_account_not_the_same">Den angivna användaren stämmer inte överens med användaren för det här kontot.</string>
     <string name="auth_incorrect_path_title">Serverinstansen hittades inte</string>
     <string name="auth_incorrect_address_title">Felaktigt format på serveradressen</string>
     <string name="auth_ssl_general_error_title">Det gick inte att initiera SSL</string>
@@ -306,7 +306,7 @@
     <string name="auth_unauthorized">Fel användarnamn eller lösenord</string>
     <string name="auth_oauth_error">Auktoriseringen misslyckades</string>
     <string name="auth_oauth_error_access_denied">Auktoriseringsservern nekade åtkomst</string>
-    <string name="auth_expired_oauth_token_toast">Din auktorisering har upphört. Auktorisera igen</string>
+    <string name="auth_expired_oauth_token_toast">Din auktorisering har upphört att gälla. Auktorisera igen.</string>
     <string name="auth_expired_basic_auth_toast">Ange det aktuella lösenordet</string>
     <string name="auth_unsupported_auth_method">Servern stöder inte den här autentiseringsmetoden</string>
     <string name="auth_can_not_auth_against_server">Det går inte att autentisera mot servern</string>
@@ -345,7 +345,7 @@
     <string name="filename_forbidden_characters_from_server">Filnamnet innehåller minst ett ogiltigt tecken</string>
     <string name="filename_empty">Filnamnet får inte vara tomt</string>
     <string name="filename_too_long">Filnamnet är för långt</string>
-    <string name="wait_a_moment">Vänta lite</string>
+    <string name="wait_a_moment">Vänta ett ögonblick</string>
     <string name="wait_checking_credentials">Kontrollerar sparade inloggningsuppgifter</string>
     <string name="filedisplay_no_file_selected">Ingen fil har valts</string>
     <string name="activity_chooser_title">Skicka länken till</string>
@@ -364,7 +364,7 @@
     <string name="ssl_validator_btn_details_hide">Dölj</string>
     <string name="ssl_validator_label_subject">Utfärdat för:</string>
     <string name="ssl_validator_label_issuer">Utfärdat av:</string>
-    <string name="ssl_validator_label_CN">Vanligt namn (CN):</string>
+    <string name="ssl_validator_label_CN">Gemensamt namn (CN):</string>
     <string name="ssl_validator_label_O">Organisation (O):</string>
     <string name="ssl_validator_label_OU">Organisationsenhet (OU):</string>
     <string name="ssl_validator_label_C">Land:</string>
@@ -382,7 +382,7 @@
     <string name="ssl_validator_no_info_about_error">- Ingen information om felet</string>
 
     <string name="placeholder_sentence">Detta är en platshållare.</string>
-    <string name="placeholder_filename">exempel.txt</string>
+    <string name="placeholder_filename">placeholder.txt</string>
     <string name="placeholder_filesize">389 kB</string>
     <string name="placeholder_timestamp">2012-05-18 12:23</string>
     <string name="placeholder_media_time">12:23:45</string>
@@ -411,7 +411,7 @@
     <string name="get_capabilities_error">Det gick inte att hämta serverns funktioner</string>
     <string name="share_link_file_error">Det gick inte att dela den här filen eller mappen</string>
     <string name="unshare_link_file_error">Det gick inte att sluta dela den här filen eller mappen</string>
-    <string name="update_link_file_error">Det var inte möjligt att uppdatera denna fil eller mapp</string>
+    <string name="update_link_file_error">Det gick inte att uppdatera den här filen eller mappen</string>
 
     <string name="activity_chooser_send_file_title">Skicka</string>
 
@@ -424,7 +424,7 @@
 
     <string name="network_error_socket_exception">Ett fel uppstod vid anslutning till servern.</string>
     <string name="network_error_socket_timeout_exception">Servern tog för lång tid på sig att svara.</string>
-    <string name="network_error_connect_timeout_exception">Servern tog för lång tid på sig att ansluta.</string>
+    <string name="network_error_connect_timeout_exception">Det tog för lång tid att ansluta till servern.</string>
     <string name="network_host_not_available">Det gick inte att nå servern.</string>
     <string name="network_error_message">Ett nätverksfel uppstod.</string>
     <string name="resource_locked_error_message">Resursen är låst</string>
@@ -437,7 +437,7 @@
     <string name="drawer_manage_accounts">Hantera konton</string>
     <string name="manage_accounts_quota">%1$s av %2$s</string>
     <string name="used_quota_title_manage_accounts">Använt:</string>
-    <string name="auth_redirect_non_secure_connection_title">Den säkra anslutningen omdirigeras via en osäker rutt.</string>
+    <string name="auth_redirect_non_secure_connection_title">Den säkra anslutningen omdirigeras via en osäker väg.</string>
 
 
     <string name="actionbar_select_all">Markera alla</string>
@@ -486,7 +486,7 @@
     <string name="prefs_camera_upload_behaviour_dialog_title">Originalfilen kommer att</string>
     <string name="prefs_camera_upload_behaviour_title">Originalfilen kommer att</string>
     <string name="prefs_camera_upload_last_sync_title">Senaste synkroniseringen</string>
-    <string name="notifications_permission_denied">Du kan ändra dina inställningar i appen Inställningar</string>
+    <string name="notifications_permission_denied">Du kan ändra dina inställningar under Inställningar</string>
 
     <string name="pref_behaviour_entries_keep_file">behållas i ursprungsmappen</string>
     <string name="pref_behaviour_entries_remove_original_file">tas bort från ursprungsmappen</string>
@@ -515,10 +515,10 @@
     <string name="share_via_link_password_label">Lösenord</string>
     <string name="share_via_link_generate_password_button">Skapa</string>
     <string name="share_via_link_copy_password_button">Kopiera</string>
-    <string name="share_via_link_edit_permission_read_only_label">Ladda ned/visa</string>
-    <string name="share_via_link_edit_permission_read_and_write_label">Ladda ned/visa/ladda upp</string>
+    <string name="share_via_link_edit_permission_read_only_label">Ladda ned / visa</string>
+    <string name="share_via_link_edit_permission_read_and_write_label">Ladda ned / visa / ladda upp</string>
     <string name="share_via_link_edit_permission_upload_only_label">Endast uppladdning (filinlämning)</string>
-    <string name="share_with_title">Delad med</string>
+    <string name="share_with_title">Dela med</string>
     <string name="share_with_people_title">Dela med personer</string>
     <string name="share_with_edit_title">Dela med %1$s</string>
 
@@ -527,7 +527,7 @@
     <string name="search_users_and_groups_hint">Sök användare och grupper</string>
     <string name="share_group_clarification">%1$s (grupp)</string>
     <string name="share_remote_clarification">%1$s (fjärr)</string>
-    <string name="share_known_remote_clarification">%1$s ( på %2$s )</string>
+    <string name="share_known_remote_clarification">%1$s (på %2$s)</string>
 
     <string name="share_privilege_can_share">får dela</string>
     <string name="share_privilege_can_edit">kan redigera</string>
@@ -548,13 +548,13 @@
     <string name="privacy_policy_error">Ett fel har inträffat: </string>
     <string name="service_unavailable">Servern är inte tillgänglig.</string>
 
-    <string name="streaming_certificate_error">Direktuppspelning kan inte initieras eftersom servercertifikatet inte är betrott. Filhämtningen startar automatiskt.</string>
+    <string name="streaming_certificate_error">Direktuppspelning kan inte startas eftersom servercertifikatet inte är betrott. Filhämtningen startar automatiskt.</string>
     <string name="streaming_unrecognized_input">Videoformatet stöds inte.</string>
     <string name="streaming_file_not_found_error">Videofilen är inte längre tillgänglig på servern.</string>
-    <string name="streaming_crossed_redirection">Direktuppspelning är inte tillåten via korsande omdirigeringar.</string>
+    <string name="streaming_crossed_redirection">Direktuppspelning är inte tillåten via korsvisa omdirigeringar.</string>
     <string name="previewing_video_common_error">Den här videon kan inte spelas upp.</string>
 
-    <string name="streaming_position_not_available">”Positionen är inte tillgänglig”</string>
+    <string name="streaming_position_not_available">Positionen är inte tillgänglig</string>
     <string name="error_no_network_connection">Enheten är inte ansluten till ett nätverk.</string>
     <string name="share_no_public_links">Inga offentliga länkar har skapats ännu.</string>
     <string name="share_no_link_in_this_share">Den här delningen har ingen länk.</string>
@@ -564,15 +564,15 @@
     <string name="share_warning_about_forwarding_folder_public_links">Alla som har länken kan komma åt mappen.</string>
     <string name="share_via_link_default_password">*****</string>
     <string name="share_via_link_password_enforced_label">Lösenord *</string>
-    <string name="share_via_link_expiration_date_enforced_label">Upphör</string>
+    <string name="share_via_link_expiration_date_enforced_label">Utgångsdatum *</string>
     <string name="share_via_link_expiration_date_explanation_label">Den offentliga länken upphör att gälla senast %1$d dagar efter att den skapats.</string>
     <string name="share_via_link_default_name_template">%1$s länk</string>
     <string name="private_link_info">Privat länk: endast personer som har åtkomst till filen eller mappen kan använda den. Använd den som en permanent länk för dig själv eller för att hänvisa andra till filer i delningar.</string>
-    <string name="file_private_link_error">Privatlänk är inte tillgängligt för denna filen.</string>
+    <string name="file_private_link_error">Privat länk är inte tillgänglig för den här filen.</string>
     <string name="download_notification_channel_name">Nedladdningar</string>
-    <string name="download_notification_channel_description">Visa filnamn och förlopp för hämtning.</string>
+    <string name="download_notification_channel_description">Visa filnamn och förlopp för nedladdningen.</string>
     <string name="upload_notification_channel_name">Uppladdningar</string>
-    <string name="upload_notification_channel_description">Visa filnamn och förlopp för uppladdning.</string>
+    <string name="upload_notification_channel_description">Visa filnamn och förlopp för uppladdningen.</string>
     <string name="media_service_notification_channel_name">Musikspelare</string>
     <string name="media_service_notification_channel_description">Visa musikspelaren</string>
     <string name="file_sync_notification_channel_name">Filsynkronisering</string>
@@ -581,7 +581,7 @@
     <string name="file_sync_conflict_notification_channel_description">Visa filkonflikter när de uppstår.</string>
 
     <string name="rate_dialog_title">Betygsätt appen %1$s!</string>
-    <string name="rate_dialog_description">Om du tycker om appen, kan du tänka dig att ta en stund och betygsätta den\? Din återkoppling är mycket viktig för oss.  </string>
+    <string name="rate_dialog_description">Om du tycker om appen, kan du tänka dig att ta en stund och betygsätta den\? Din återkoppling är mycket viktig för oss. </string>
     <string name="button_no_thanks_name">NEJ, TACK</string>
     <string name="button_later_name">SENARE</string>
     <string name="button_rate_now_name">BETYGSÄTT NU</string>
@@ -602,7 +602,7 @@
     <string name="welcome_feature_4_text">Dina bilder och videor laddas upp automatiskt</string>
     <string name="welcome_feature_5_title">Videoströmning</string>
     <string name="welcome_feature_5_text">Spela upp dina videor utan att ladda ned dem</string>
-    <string name="common_not_found">det hittades inte</string>
+    <string name="common_not_found">den hittades inte</string>
 
     <string name="supports_oauth2_error">Det gick inte att avgöra om OAuth2 stöds.</string>
     <string name="get_base_url_error">Det gick inte att avgöra serverns basadress.</string>
@@ -617,7 +617,7 @@
     <string name="scoped_storage_wizard_not_enough_space_warning">⚠️  Det tillgängliga utrymmet på enheten är för närvarande begränsat. Vissa filer kanske inte kan migreras. Kontrollera att alla hämtade filer finns kvar på enheten när processen är klar.</string>
     <string name="scoped_storage_wizard_migrate_and_clean_button">Migrera nu</string>
     <string name="scoped_storage_wizard_migration_completed">Migreringen slutfördes. Dina filer är säkrare än någonsin.</string>
-    <string name="scoped_storage_wizard_migration_completed_access_files_button">Öppna dina filer</string>
+    <string name="scoped_storage_wizard_migration_completed_access_files_button">Åtkomst till dina filer</string>
     <string name="scoped_storage_wizard_migration_in_progress">Dina filer migreras. Stäng inte av enheten.</string>
     <string name="scoped_storage_wizard_migration_in_progress_button">Arbetar… Vänta</string>
     <string name="scoped_storage_wizard_title">Ökad säkerhet för dina filer</string>
@@ -652,13 +652,13 @@
 
     <!-- oCIS accounts warning -->
     <string name="ocis_accounts_warning_title">Varning för Infinite Scale-konton</string>
-    <string name="ocis_accounts_warning_message">Ta bort kontot och logga in igen för att aktivera funktionen Utrymmen.</string>
+    <string name="ocis_accounts_warning_message">Ta bort kontot och logga in igen för att aktivera funktionen för utrymmen.</string>
     <string name="ocis_accounts_warning_checkbox_message">Visa inte igen</string>
-    <string name="ocis_accounts_warning_button">Uppfattat</string>
+    <string name="ocis_accounts_warning_button">Jag förstår</string>
 
     <string name="tab_label_ascii">Text</string>
 
-    <string name="apply_to_all_conflicts">Tillämpa på alla %1$s konflikter</string>
+    <string name="apply_to_all_conflicts">Tillämpa på alla konflikter av typen %1$s</string>
     <string name="log_file_downloaded">Loggfilen har hämtats</string>
     <string name="go_to_download_folder">Gå till Hämtningar</string>
     <string name="log_file_downloaded_description">Loggfilen %1$s har hämtats till mappen Hämtningar.</string>
@@ -689,10 +689,10 @@
     <string name="prefs_delete_local_files_summary">Ta bort automatiskt hämtade filer som inte är tillgängliga offline när tiden sedan de senast användes överskrider den valda tidsgränsen.\nVald tidsgräns: %1$s</string>
 
     <string name="insecure_http_url_title_dialog">Osäker HTTP-URL</string>
-    <string name="insecure_http_url_message_dialog">Den angivna URL:en använder HTTP i stället för det krypterade HTTPS-protokollet. Om du fortsätter krypteras inte din kommunikation.</string>
+    <string name="insecure_http_url_message_dialog">Den angivna webbadressen använder HTTP i stället för det krypterade HTTPS-protokollet. Om du fortsätter krypteras inte din kommunikation.</string>
     <string name="insecure_http_url_continue_button">Fortsätt</string>
 
-    <string name="clean_data_account_message">Alla hämtade filer som inte är tillgängliga offline tas bort från kontot %1$s</string>
+    <string name="clean_data_account_message">Alla hämtade filer som inte är tillgängliga offline rensas bort för kontot %1$s</string>
     <string name="clean_data_account_title">Ta bort lokal lagring</string>
     <string name="clean_data_account_button_yes">Rensa data</string>
 
@@ -708,7 +708,7 @@
     <string name="content_description_edit_public_link">Redigera offentlig länk för %1$s</string>
     <string name="content_description_remove_account">Ta bort kontot %1$s</string>
     <string name="content_description_add_new_content">Lägg till nytt innehåll</string>
-    <string name="content_description_add_new_content_expanded">Lägg till nytt innehåll, expanderat</string>
+    <string name="content_description_add_new_content_expanded">Lägg till nytt innehåll, utökad vy</string>
     <string name="content_description_clean_account_storage">Rensa lagringen för kontot %1$s</string>
     <string name="content_description_logo">Logotyp</string>
     <string name="content_description_add_share">Lägg till en delning</string>
@@ -746,7 +746,7 @@
 
     <string name="create_shortcut_dialog_title">Skapa en genväg</string>
     <string name="create_shortcut_dialog_url">URL</string>
-    <string name="create_shortcut_dialog_url_error_no_blanks">URL:en får inte innehålla blanksteg</string>
+    <string name="create_shortcut_dialog_url_error_no_blanks">Webbadressen får inte innehålla blanksteg</string>
     <string name="create_shortcut_dialog_url_extension">.url</string>
     <string name="open_shortcut_description">Den här genvägen pekar på:</string>
     <string name="open_shortcut_title">Öppna länk</string>
@@ -772,18 +772,18 @@
     <string name="edit_space_image_correctly">Bilden har uppdaterats</string>
     <string name="edit_space_image_failed">Bilden kunde inte uppdateras</string>
     <string name="disable_space">Inaktivera utrymme</string>
-    <string name="disable_space_dialog_title">Vill du verkligen inaktivera utrymmet: %1$s\?</string>
+    <string name="disable_space_dialog_title">Vill du verkligen inaktivera utrymmet %1$s\?</string>
     <string name="disable_space_dialog_message">Om du inaktiverar det valda utrymmet kan det inte längre nås. Endast utrymmesansvariga har fortfarande åtkomst. Obs! Inga filer tas bort från servern.</string>
     <string name="disable_space_correctly">Utrymmet har inaktiverats</string>
     <string name="disable_space_failed">Utrymmet kunde inte inaktiveras</string>
     <string name="disabled_space_label">Inaktiverad</string>
     <string name="enable_space">Aktivera utrymme</string>
-    <string name="enable_space_dialog_title">Vill du verkligen aktivera utrymmet: %1$s\?</string>
+    <string name="enable_space_dialog_title">Vill du verkligen aktivera utrymmet %1$s\?</string>
     <string name="enable_space_dialog_message">Om du aktiverar det valda utrymmet kan det nås igen.</string>
     <string name="enable_space_correctly">Utrymmet har aktiverats</string>
     <string name="enable_space_failed">Utrymmet kunde inte aktiveras</string>
     <string name="delete_space">Ta bort utrymme</string>
-    <string name="delete_space_dialog_title">Vill du verkligen ta bort utrymmet: %1$s\?</string>
+    <string name="delete_space_dialog_title">Vill du verkligen ta bort utrymmet %1$s\?</string>
     <string name="delete_space_dialog_message">Om du tar bort det valda utrymmet kan det inte längre nås och filer tas bort från servern.</string>
     <string name="delete_space_correctly">Utrymmet har tagits bort</string>
     <string name="delete_space_failed">Utrymmet kunde inte tas bort</string>
@@ -800,7 +800,7 @@
     <string name="members_expiration_date">Utgångsdatum</string>
     <string name="members_invite">Bjud in</string>
     <string name="members_remove_dialog_header">Ta bort medlem</string>
-    <string name="members_remove_dialog_message">Vill du verkligen ta bort medlemmen: %1$s\?</string>
+    <string name="members_remove_dialog_message">Vill du verkligen ta bort medlemmen %1$s\?</string>
     <string name="members_remove_correctly">Medlemmen har tagits bort</string>
     <string name="members_remove_failed">Medlemmen kunde inte tas bort</string>
     <string name="members_edit">Redigera medlem</string>
@@ -829,7 +829,7 @@
     <string name="public_link_remove_correctly">Offentlig länk har tagits bort</string>
     <string name="public_link_remove_failed">Offentlig länk kunde inte tas bort</string>
     <string name="public_link_edit_title">Redigera offentlig länk</string>
-    <string name="public_link_edit_correctly">Offentlig länk har redigerats</string>
+    <string name="public_link_edit_correctly">Offentlig länk har uppdaterats</string>
     <string name="public_link_edit_failed">Offentlig länk kunde inte redigeras</string>
     <string name="public_link_edit_partially_failed">Lösenordet har uppdaterats, men övriga ändringar kunde inte sparas</string>
 
