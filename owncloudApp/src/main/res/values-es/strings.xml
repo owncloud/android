@@ -150,6 +150,7 @@
     <string name="light_users_subtitle">El space personal no está disponible</string>
     <string name="shares_list_empty_title">Sin comparticiones</string>
     <string name="shares_list_empty_subtitle">No está colaborando con recursos de otros usuarios</string>
+    <string name="shares_list_shared_by">Compartido por %1$s</string>
     <string name="spaces_list_empty_subtitle">¡No tienes acceso a ningún espacio!</string>
     <string name="file_list_empty_subtitle_available_offline">Los ficheros y carpetas marcados como disponibles offline aparecerán aquí</string>
     <string name="file_list_empty_subtitle_shared_by_links">Los ficheros y las carpetas que usted compartió serán mostrados aquí.</string>
@@ -498,8 +499,10 @@
     <string name="share_add_correctly">La compartición se creó correctamente</string>
     <string name="share_add_failed">No se pudo compartir</string>
     <string name="share_add_conflict_error">Está ya compartido con este usuario/grupo</string>
+    <string name="share_remove">Eliminar uso compartido</string>
     <string name="share_remove_correctly">La compartición se eliminó correctamente</string>
     <string name="share_remove_failed">La compartición no se pudo eliminar</string>
+    <string name="share_edit">Editar uso compartido</string>
     <string name="share_edit_correctly">La compartición se editó correctamente</string>
     <string name="share_edit_failed">La compartición no se pudo editar</string>
     <string name="share_via_link_section_title">Enlace Publico</string>
@@ -557,6 +560,8 @@
     <string name="share_no_link_in_this_share">Esta compartición no tiene enlace.</string>
     <string name="share_warning_about_forwarding_public_links">Cualquiera que disponga del enlace tiene acceso al fichero/carpeta.</string>
     <string name="share_warning_about_forwarding_space_public_links">Cualquiera que posea el enlace puede acceder al space.</string>
+    <string name="share_warning_about_forwarding_file_public_links">Cualquier persona que tenga el enlace tiene acceso al archivo.</string>
+    <string name="share_warning_about_forwarding_folder_public_links">Cualquier persona que tenga el enlace tiene acceso a la carpeta.</string>
     <string name="share_via_link_default_password">*****</string>
     <string name="share_via_link_password_enforced_label">Contraseña *</string>
     <string name="share_via_link_expiration_date_enforced_label">Caducidad *</string>
@@ -637,6 +642,9 @@
     <string name="release_notes_bugfixes_subtitle">Algunos errores se solucionaron para mejorar la experiencia en la app</string>
     <string name="release_notes_4_9_0_sharing_ng_title">Nueva implementación de compartir para Infinite Scale</string>
     <string name="release_notes_4_9_0_sharing_ng_subtitle">Una nueva interfaz y operaciones se han añadido para compartir ficheros y carpetas en cuentas Infinite Scale</string>
+    <string name="release_notes_5_0_0_permalink_title">Enlaces permanentes de archivos y carpetas en Infinite Scale</string>
+    <string name="release_notes_5_0_0_permalink_subtitle">Los usuarios de Infinite Scale ahora pueden obtener un enlace permanente para un archivo o una carpeta y compartirlo con otras personas</string>
+
     <!-- Open in web -->
     <string name="ic_action_open_with_web">Open in %1$s (web)</string>
     <string name="open_in_web_error_generic">No se pudo abrir en web</string>
@@ -735,6 +743,8 @@
     <string name="content_description_remove_password_button">Eliminar contraseña</string>
     <string name="content_description_generate_password_button">Generar contraseña</string>
     <string name="content_description_copy_password_button">Copiar contraseña</string>
+    <string name="content_description_sync_badge">Elemento compartido sincronizado</string>
+
     <string name="create_shortcut_dialog_title">Crear un acceso directo</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">La URL puede contener espacios en blanco</string>
@@ -815,11 +825,15 @@
     <string name="public_link_default_display_name">Link sin nombre</string>
     <string name="public_link_add_correctly">Enlace público creado correctamente</string>
     <string name="public_link_add_failed">No se pudo crear el enlace público</string>
+    <string name="public_link_remove_dialog_title">Eliminar enlace público</string>
+    <string name="public_link_remove_dialog_message">¿Quiere eliminar el enlace público %1$s\? No es posible volver a crear el mismo enlace</string>
     <string name="public_link_remove_correctly">Enlace público eliminado correctamente</string>
     <string name="public_link_remove_failed">No se pudo eliminar el enlace público</string>
     <string name="public_link_edit_title">Editar enlace público</string>
     <string name="public_link_edit_correctly">Enlace público editado correctamente</string>
     <string name="public_link_edit_failed">El enlace público no pudo ser editado</string>
+    <string name="public_link_edit_partially_failed">Se actualizó la contraseña, pero no se pudo guardar el resto de los cambios</string>
+
     <string name="feedback_dialog_get_in_contact_description"><![CDATA[ Solicita ayuda en nuestro <a href=\"%1$s\"><b>foro</b></a> o contribuye con nosotros en nuestro <a href=\"%2$s\"><b>repositorio GitHub</b></a>]]></string>
 
     <string name="link_role_accessibility">Enlace</string>

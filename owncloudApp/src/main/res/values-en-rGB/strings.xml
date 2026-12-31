@@ -150,6 +150,7 @@
     <string name="light_users_subtitle">Personal space is not available</string>
     <string name="shares_list_empty_title">No shares</string>
     <string name="shares_list_empty_subtitle">You are not collaborating on other people\'s resources.</string>
+    <string name="shares_list_shared_by">Shared by %1$s</string>
     <string name="spaces_list_empty_subtitle">You don\'t have access to any space!</string>
     <string name="file_list_empty_subtitle_available_offline">Files and folders you mark as available offline will show up here.</string>
     <string name="file_list_empty_subtitle_shared_by_links">Files and folders you share by link will show up here.</string>
@@ -741,6 +742,8 @@
     <string name="content_description_remove_password_button">Remove password</string>
     <string name="content_description_generate_password_button">Generate password</string>
     <string name="content_description_copy_password_button">Copy password</string>
+    <string name="content_description_sync_badge">Synchronised share</string>
+
     <string name="create_shortcut_dialog_title">Create a shortcut</string>
     <string name="create_shortcut_dialog_url">URL</string>
     <string name="create_shortcut_dialog_url_error_no_blanks">The URL cannot contain blanks</string>
@@ -821,11 +824,15 @@
     <string name="public_link_default_display_name">Unnamed Link</string>
     <string name="public_link_add_correctly">Public link created correctly</string>
     <string name="public_link_add_failed">Public link could not be created</string>
+    <string name="public_link_remove_dialog_title">Remove public link</string>
+    <string name="public_link_remove_dialog_message">Do you want to remove the public link: %1$s? Recreating the same link again is not possible</string>
     <string name="public_link_remove_correctly">Public link removed correctly</string>
     <string name="public_link_remove_failed">Public link could not be removed</string>
     <string name="public_link_edit_title">Edit public link</string>
     <string name="public_link_edit_correctly">Public link edited correctly</string>
     <string name="public_link_edit_failed">Public link could not be edited</string>
+    <string name="public_link_edit_partially_failed">Password updated but the rest of the changes could not be saved</string>
+
     <string name="feedback_dialog_get_in_contact_description"><![CDATA[ Ask for help in our <a href=\"%1$s\"><b>forum</b></a> or contribute in our <a href=\"%2$s\"><b>GitHub repo</b></a>]]></string>
 
     <string name="link_role_accessibility">Link</string>
