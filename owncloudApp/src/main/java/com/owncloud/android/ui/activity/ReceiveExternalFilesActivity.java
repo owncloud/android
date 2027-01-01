@@ -113,7 +113,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Stack;
 import java.util.Vector;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.owncloud.android.presentation.settings.advanced.SettingsAdvancedFragment.PREF_SHOW_HIDDEN_FILES;
@@ -998,9 +997,21 @@ public class ReceiveExternalFilesActivity extends FileActivity
         setFileNameFromIntent(alertDialog, input);
         alertDialog.setOnShowListener(dialog -> {
             Button button = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            // The suggested file name is set before the text watcher below is
+            // registered, so validate it here as well. Otherwise a suggested
+            // name containing a forbidden character could be submitted as-is
+            // and the upload would fail without any error being shown.
+            String initialError = validateFileName(input.getText() == null ? "" : input.getText().toString());
+            button.setEnabled(initialError == null);
+            inputLayout.setError(initialError);
             button.setOnClickListener(view -> {
-                String fileName = input.getText().toString();
-                String error = null;
+                String fileName = input.getText() == null ? "" : input.getText().toString();
+                String error = validateFileName(fileName);
+                if (error != null) {
+                    inputLayout.setError(error);
+                    button.setEnabled(false);
+                    return;
+                }
                 fileName += ".txt";
                 String filePath = savePlainTextToFile(fileName);
                 ArrayList<String> fileToUpload = new ArrayList<>();
@@ -1009,9 +1020,6 @@ public class ReceiveExternalFilesActivity extends FileActivity
                 TransfersViewModel transfersViewModel = transfersViewModelLazy.getValue();
                 transfersViewModel.uploadFilesFromSystem(getAccount().name, fileToUpload, mUploadPath, currentSpaceId, false);
                 finish();
-
-                inputLayout.setErrorEnabled(error != null);
-                inputLayout.setError(error);
             });
         });
 
@@ -1024,27 +1032,9 @@ public class ReceiveExternalFilesActivity extends FileActivity
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 Button okButton = alertDialog.getButton(AlertDialog.BUTTON_POSITIVE);
-                String fileName = input.getText().toString();
-                String error = null;
-                Matcher matcher = pattern.matcher(fileName);
-                if (charSequence == null || charSequence.toString().trim().isEmpty()) {
-                    okButton.setEnabled(false);
-                    error = getString(R.string.uploader_upload_text_dialog_filename_error_empty);
-                } else if (charSequence.length() > MAX_FILENAME_LENGTH) {
-                    error = String.format(getString(R.string.uploader_upload_text_dialog_filename_error_length_max),
-                            MAX_FILENAME_LENGTH);
-                } else if (matcher.find()) {
-                    error = getString(R.string.filename_forbidden_characters);
-                } else {
-                    okButton.setEnabled(true);
-                    error = null;
-                    inputLayout.setError(error);
-                }
-
-                if (error != null) {
-                    okButton.setEnabled(false);
-                    inputLayout.setError(error);
-                }
+                String error = validateFileName(charSequence == null ? "" : charSequence.toString());
+                okButton.setEnabled(error == null);
+                inputLayout.setError(error);
             }
 
             @Override
@@ -1053,6 +1043,21 @@ public class ReceiveExternalFilesActivity extends FileActivity
         });
 
         alertDialog.show();
+    }
+
+    /**
+     * @return error message for an invalid file name, or null if it can be uploaded
+     */
+    private String validateFileName(String fileName) {
+        if (fileName.trim().isEmpty()) {
+            return getString(R.string.uploader_upload_text_dialog_filename_error_empty);
+        } else if (fileName.length() > MAX_FILENAME_LENGTH) {
+            return String.format(getString(R.string.uploader_upload_text_dialog_filename_error_length_max),
+                    MAX_FILENAME_LENGTH);
+        } else if (pattern.matcher(fileName).find()) {
+            return getString(R.string.filename_forbidden_characters);
+        }
+        return null;
     }
 
     /**
