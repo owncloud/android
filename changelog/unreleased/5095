@@ -1,0 +1,8 @@
+Bugfix: Validate shared-text file name before upload
+
+Sharing plain text with a file name containing a forbidden character
+has been rejected with an error instead of failing silently without
+uploading the file.
+
+https://github.com/owncloud/android/issues/5087
+https://github.com/owncloud/android/pull/5095
