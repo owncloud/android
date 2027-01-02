@@ -67,6 +67,7 @@
     <string name="prefs_camera_video_upload_path_title">Video upload path</string>
     <string name="prefs_camera_video_upload_on_wifi">Upload videos via wifi only</string>
     <string name="prefs_camera_video_upload_on_charging">Upload videos only when charging</string>
+    <string name="automatic_uploads_media_location_permission_denied">Pictures and videos will be uploaded without their location</string>
     <string name="prefs_automatic_uploads_not_available_users_light">Automatic uploads are not available for users light</string>
     <string name="prefs_subsection_advanced">Advanced</string>
     <string name="prefs_subsection_notifications">Manage notifications</string>

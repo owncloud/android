@@ -29,6 +29,11 @@
     -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!--
+        Since API 29, the system removes the location stored in pictures and videos if this permission is not granted;
+        See note in https://developer.android.com/training/data-storage/shared/media#media-location-permission
+    -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <!--
         Next permissions are always approved in installation time,
         the apps needs to do nothing special in runtime
     -->
