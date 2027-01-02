@@ -1,0 +1,8 @@
+Bugfix: Location kept in automatic uploads of pictures and videos
+
+The permission to read the location stored in media files has been added and is
+requested from the automatic uploads settings, so that pictures and videos are
+uploaded with their location. If it is denied, a message is shown.
+
+https://github.com/owncloud/android/issues/5040
+https://github.com/owncloud/android/pull/5096
